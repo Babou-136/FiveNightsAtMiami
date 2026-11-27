@@ -5,8 +5,6 @@
 [node name="Game" type="Node2D" unique_id=268758939]
 
 [node name="Player" parent="." unique_id=452992786 instance=ExtResource("1_uwrxv")]
-position = Vector2(64, 31)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1642572838]
-position = Vector2(61, 32)
 zoom = Vector2(4, 4)
