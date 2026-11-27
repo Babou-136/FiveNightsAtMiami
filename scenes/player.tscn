@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bohjv2f6ybyx0"]
+
+[ext_resource type="Script" uid="uid://di6ev3jsqkbpv" path="res://scripts/player.gd" id="1_3vyb7"]
+
+[node name="Player" type="CharacterBody2D" unique_id=452992786]
+script = ExtResource("1_3vyb7")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1754462962]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=208820334]
