@@ -6,6 +6,9 @@ const PORT = 7777
 @onready var players = $Players
 @onready var camera = $Camera2D
 
+func _ready():
+	$BulletSpawner.set_multiplayer_authority(1)
+
 func _on_host_button_pressed():
 	print("HOST CLIQUÉ")
 
