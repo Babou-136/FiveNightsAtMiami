@@ -1,27 +1,30 @@
 [gd_scene format=3 uid="uid://khpbtrlu6m0e"]
 
 [ext_resource type="Script" uid="uid://bwsny1nlilv3m" path="res://scripts/bullet.gd" id="1_y25gk"]
-[ext_resource type="Texture2D" uid="uid://bvueduf5svgu1" path="res://assets/New_All_Fire_Bullet_Pixel_16x16/All_Fire_Bullet_Pixel_16x16_00.png" id="2_l5glv"]
+[ext_resource type="Texture2D" uid="uid://bvueduf5svgu1" path="res://assets/All_Fire_Bullet_Pixel_16x16_00.png" id="2_y25gk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l5glv"]
+atlas = ExtResource("2_y25gk")
+region = Rect2(256, 128, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_eoqba"]
-atlas = ExtResource("2_l5glv")
-region = Rect2(336, 96, 16, 16)
+atlas = ExtResource("2_y25gk")
+region = Rect2(272, 128, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qncy5"]
-atlas = ExtResource("2_l5glv")
-region = Rect2(352, 96, 16, 16)
+atlas = ExtResource("2_y25gk")
+region = Rect2(288, 128, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tamys"]
-atlas = ExtResource("2_l5glv")
-region = Rect2(368, 96, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_26lx3"]
-atlas = ExtResource("2_l5glv")
-region = Rect2(384, 96, 16, 16)
+atlas = ExtResource("2_y25gk")
+region = Rect2(304, 128, 16, 16)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_7bhcb"]
 animations = [{
 "frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l5glv")
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_eoqba")
 }, {
@@ -30,12 +33,14 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_tamys")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_26lx3")
 }],
 "loop": 1,
 "name": &"default",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"new_animation",
 "speed": 5.0
 }]
 
@@ -52,8 +57,9 @@ script = ExtResource("1_y25gk")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=661912231]
 sprite_frames = SubResource("SpriteFrames_7bhcb")
-frame = 3
-frame_progress = 0.64171475
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1823618653]
 replication_config = SubResource("SceneReplicationConfig_y25gk")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=643165077]
+target_position = Vector2(10, 0)
