@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://dyyolt0u03vq8"]
 
 [ext_resource type="Script" uid="uid://bx258gprwd0mm" path="res://scripts/game.gd" id="1_script"]
-[ext_resource type="PackedScene" uid="uid://bohjv2f6ybyx0" path="res://scenes/player.tscn" id="2_player"]
 [ext_resource type="PackedScene" uid="uid://xjd47qjwjhy6" path="res://scenes/ennemy.tscn" id="3_enemy"]
 
 [node name="Game" type="Node2D" unique_id=268758939]
