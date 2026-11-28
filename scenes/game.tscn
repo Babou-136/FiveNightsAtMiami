@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://dyyolt0u03vq8"]
 
-[ext_resource type="Script" uid="uid://bx258gprwd0mm" path="res://scripts/game.gd" id="1_uwrxv"]
+[ext_resource type="Script" uid="uid://bx258gprwd0mm" path="res://scripts/game.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://xjd47qjwjhy6" path="res://scenes/ennemy.tscn" id="3_enemy"]
 
 [node name="Game" type="Node2D" unique_id=268758939]
-script = ExtResource("1_uwrxv")
+script = ExtResource("1_script")
 
 [node name="Players" type="Node2D" parent="." unique_id=1126374671]
 position = Vector2(141, 78)
@@ -15,6 +16,9 @@ zoom = Vector2(4, 4)
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=650734710]
 _spawnable_scenes = PackedStringArray("uid://bohjv2f6ybyx0")
 spawn_path = NodePath("../Players")
+
+[node name="Ennemy" parent="." unique_id=474389062 instance=ExtResource("3_enemy")]
+position = Vector2(-62, -2)
 
 [node name="UI" type="VBoxContainer" parent="." unique_id=1238604041]
 offset_right = 40.0
