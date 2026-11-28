@@ -1,14 +1,41 @@
 [gd_scene format=3 uid="uid://dyyolt0u03vq8"]
 
-[ext_resource type="PackedScene" uid="uid://bohjv2f6ybyx0" path="res://scenes/player.tscn" id="1_uwrxv"]
-[ext_resource type="PackedScene" uid="uid://xjd47qjwjhy6" path="res://scenes/ennemy.tscn" id="2_yqjtg"]
+[ext_resource type="Script" uid="uid://bx258gprwd0mm" path="res://scripts/game.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://bohjv2f6ybyx0" path="res://scenes/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" uid="uid://xjd47qjwjhy6" path="res://scenes/ennemy.tscn" id="3_enemy"]
 
 [node name="Game" type="Node2D" unique_id=268758939]
+script = ExtResource("1_script")
 
-[node name="Player" parent="." unique_id=452992786 instance=ExtResource("1_uwrxv")]
+[node name="Players" type="Node2D" parent="." unique_id=1126374671]
+position = Vector2(141, 78)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1642572838]
+position = Vector2(143, 79)
 zoom = Vector2(4, 4)
 
-[node name="Ennemy" parent="." unique_id=474389062 instance=ExtResource("2_yqjtg")]
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=650734710]
+_spawnable_scenes = PackedStringArray("uid://bohjv2f6ybyx0")
+spawn_path = NodePath("../Players")
+
+[node name="Ennemy" parent="." unique_id=474389062 instance=ExtResource("3_enemy")]
 position = Vector2(-62, -2)
+
+[node name="UI" type="VBoxContainer" parent="." unique_id=1238604041]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="JoinButton" type="Button" parent="UI" unique_id=28359264]
+layout_mode = 2
+text = "Join"
+
+[node name="HostButton" type="Button" parent="UI" unique_id=1191754066]
+layout_mode = 2
+text = "Host"
+
+[node name="IP" type="LineEdit" parent="UI" unique_id=454587117]
+layout_mode = 2
+text = "127.0.0.1"
+
+[connection signal="pressed" from="UI/JoinButton" to="." method="_on_join_button_pressed"]
+[connection signal="pressed" from="UI/HostButton" to="." method="_on_host_button_pressed"]
