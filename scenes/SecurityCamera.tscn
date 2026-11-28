@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://7p8vpbero7uk"]
+
+[ext_resource type="Script" uid="uid://5hevdxr4fws8" path="res://scripts/security_camera.gd" id="1_g0mqf"]
+[ext_resource type="Texture2D" uid="uid://dhfyde48gcb4b" path="res://assets/camera_green.png" id="2_258q6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eu03c"]
+
+[node name="SecurityCamera" type="Area2D" unique_id=907567416]
+script = ExtResource("1_g0mqf")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1044531381]
+texture = ExtResource("2_258q6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=724967253]
+shape = SubResource("RectangleShape2D_eu03c")
