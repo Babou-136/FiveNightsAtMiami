@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://c28sa3y43jiqe" path="res://scripts/game.gd" id="1_script"]
 [ext_resource type="Script" uid="uid://bb5wp5uwdjs16" path="res://scripts/camera_follow.gd" id="2_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://xjd47qjwjhy6" path="res://scenes/ennemy.tscn" id="3_enemy"]
-[ext_resource type="PackedScene" uid="uid://br5r7sm4bujhi" path="res://scenes/Collision.tscn" id="4_iywne"]
 [ext_resource type="PackedScene" uid="uid://7p8vpbero7uk" path="res://scenes/SecurityCamera.tscn" id="5_p57ef"]
 
 [node name="Game" type="Node2D" unique_id=268758939]
@@ -43,9 +42,6 @@ text = "127.0.0.1"
 [node name="BulletSpawner" type="MultiplayerSpawner" parent="." unique_id=1051220120]
 _spawnable_scenes = PackedStringArray("uid://khpbtrlu6m0e")
 spawn_path = NodePath(".")
-
-[node name="Collision" parent="." unique_id=368935787 instance=ExtResource("4_iywne")]
-position = Vector2(286, 63)
 
 [node name="SecurityCamera" parent="." unique_id=907567416 instance=ExtResource("5_p57ef")]
 position = Vector2(51, 126)

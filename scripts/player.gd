@@ -17,6 +17,7 @@ func _physics_process(_delta):
 		return
 	if not is_multiplayer_authority():
 		return
+	$VisionCone.look_at(get_global_mouse_position())
 	var hovered = get_viewport().gui_get_hovered_control()
 	var direction = global_position.direction_to(get_global_mouse_position())
 	if Input.is_action_just_pressed("shoot") and hovered == null:
