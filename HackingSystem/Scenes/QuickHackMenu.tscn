@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://ynknjc1ut5rs"]
+
+[ext_resource type="Script" uid="uid://buqoh15sir2e" path="res://HackingSystem/Scripts/QuickHackMenu.gd" id="1_eoiqr"]
+
+[node name="QuickHackMenu" type="Control" unique_id=1283837589]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_eoiqr")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=364109641]
+layout_mode = 0
+offset_right = 109.0
+offset_bottom = 65.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=764135893]
+layout_mode = 2
+
+[node name="TargetName" type="Label" parent="PanelContainer/VBoxContainer" unique_id=653121769]
+layout_mode = 2
+
+[node name="QuickhackList" type="VBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=1513361949]
+layout_mode = 2

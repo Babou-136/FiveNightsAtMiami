@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://dw57c0jqqcihn"]
+
+[ext_resource type="Script" uid="uid://c28sa3y43jiqe" path="res://scripts/game.gd" id="1_hedx0"]
+[ext_resource type="Script" uid="uid://bb5wp5uwdjs16" path="res://scripts/camera_follow.gd" id="2_art1j"]
+[ext_resource type="PackedScene" uid="uid://xjd47qjwjhy6" path="res://scenes/ennemy.tscn" id="3_plgni"]
+[ext_resource type="PackedScene" uid="uid://br5r7sm4bujhi" path="res://scenes/Collision.tscn" id="4_cf50e"]
+[ext_resource type="PackedScene" uid="uid://7p8vpbero7uk" path="res://scenes/SecurityCamera.tscn" id="5_7l6jp"]
+[ext_resource type="Script" uid="uid://bf7sdfvgsxbh6" path="res://HackingSystem/Scenes/hacker_controller.gd" id="6_37an7"]
+[ext_resource type="PackedScene" uid="uid://dc086cinrms1w" path="res://HackingSystem/hacker_ui.tscn" id="6_p7k4n"]
+[ext_resource type="PackedScene" uid="uid://bwcx2015r7f22" path="res://HackingSystem/Scenes/HackerStats.tscn" id="7_p7k4n"]
+[ext_resource type="Script" uid="uid://chg26gmbgca70" path="res://HackingSystem/Scripts/hacker_stats.gd" id="8_37an7"]
+[ext_resource type="Script" uid="uid://bfhtp1yyjbvjv" path="res://HackingSystem/hacker_ui.gd" id="8_kck14"]
+
+[node name="Game" type="Node2D" unique_id=268758939]
+script = ExtResource("1_hedx0")
+
+[node name="Players" type="Node2D" parent="." unique_id=1126374671]
+position = Vector2(141, 78)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1642572838]
+position = Vector2(143, 79)
+zoom = Vector2(4, 4)
+script = ExtResource("2_art1j")
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=650734710]
+_spawnable_scenes = PackedStringArray("uid://bohjv2f6ybyx0")
+spawn_path = NodePath("../Players")
+
+[node name="Ennemy" parent="." unique_id=474389062 instance=ExtResource("3_plgni")]
+position = Vector2(141, 21)
+
+[node name="UI" type="VBoxContainer" parent="." unique_id=1238604041]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="JoinButton" type="Button" parent="UI" unique_id=28359264]
+layout_mode = 2
+text = "Join"
+
+[node name="HostButton" type="Button" parent="UI" unique_id=1191754066]
+layout_mode = 2
+text = "Host"
+
+[node name="IP" type="LineEdit" parent="UI" unique_id=454587117]
+layout_mode = 2
+text = "127.0.0.1"
+
+[node name="BulletSpawner" type="MultiplayerSpawner" parent="." unique_id=1051220120]
+_spawnable_scenes = PackedStringArray("uid://khpbtrlu6m0e")
+spawn_path = NodePath(".")
+
+[node name="Collision" parent="." unique_id=368935787 instance=ExtResource("4_cf50e")]
+position = Vector2(286, 63)
+
+[node name="SecurityCamera" parent="." unique_id=907567416 instance=ExtResource("5_7l6jp")]
+position = Vector2(51, 126)
+
+[node name="HackerController" type="Node" parent="." unique_id=356180475]
+script = ExtResource("6_37an7")
+
+[node name="HackerUI" parent="HackerController" unique_id=941660912 instance=ExtResource("6_p7k4n")]
+visible = false
+script = ExtResource("8_kck14")
+
+[node name="HackerStats" parent="HackerController" unique_id=666670153 instance=ExtResource("7_p7k4n")]
+script = ExtResource("8_37an7")
+
+[connection signal="pressed" from="UI/JoinButton" to="." method="_on_join_button_pressed"]
+[connection signal="pressed" from="UI/HostButton" to="." method="_on_host_button_pressed"]

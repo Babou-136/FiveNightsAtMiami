@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bxu3vxnw0furv" path="res://scripts/ennemy.gd" id="1_614tr"]
 [ext_resource type="Texture2D" uid="uid://1krkm7vq8feh" path="res://assets/player.png" id="2_rsyu2"]
+[ext_resource type="Script" uid="uid://cmr8twj8nh8so" path="res://HackingSystem/Component/HackComponent.gd" id="3_rsyu2"]
+[ext_resource type="Resource" uid="uid://bh4ugdx2uw06v" path="res://HackingSystem/Resources/disable.tres" id="4_n4lfa"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7bhcb"]
 radius = 14.0
@@ -13,6 +15,9 @@ properties/0/replication_mode = 2
 properties/1/path = NodePath(".:rotation")
 properties/1/spawn = true
 properties/1/replication_mode = 2
+properties/2/path = NodePath(".:is_disabled")
+properties/2/spawn = true
+properties/2/replication_mode = 2
 
 [node name="Ennemy" type="CharacterBody2D" unique_id=1007250275]
 script = ExtResource("1_614tr")
@@ -25,3 +30,7 @@ texture = ExtResource("2_rsyu2")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=566745873]
 replication_config = SubResource("SceneReplicationConfig_614tr")
+
+[node name="HackComponent" type="Node" parent="." unique_id=1551214490]
+script = ExtResource("3_rsyu2")
+available_hacks = Array[Resource]([ExtResource("4_n4lfa")])
