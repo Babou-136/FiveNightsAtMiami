@@ -8,6 +8,8 @@ const PORT = 7777
 
 func _ready():
 	$BulletSpawner.set_multiplayer_authority(1)
+	for cam in get_tree().get_nodes_in_group("surveillance_cameras"):
+		cam.camera_clicked.connect(_on_surveillance_clicked)
 
 func _on_host_button_pressed():
 	print("HOST CLIQUÉ")
@@ -21,17 +23,15 @@ func _on_host_button_pressed():
 
 	multiplayer.multiplayer_peer = peer
 
-	multiplayer.peer_connected.connect(add_player)
-	multiplayer.peer_disconnected.connect(remove_player)
-
+	camera.free_mode = false
 	add_player(1)
 	$UI.hide()
 	
 func _on_player_added(node: Node):
 	if node.name == "1":
 		camera.target = node
-	if camera.free_mode:
-		camera.global_position = node.global_position
+		if camera.free_mode:
+			camera.global_position = node.global_position
 
 func _on_join_button_pressed():
 	print("JOIN CLIQUÉ")
@@ -44,6 +44,7 @@ func _on_join_button_pressed():
 		return
 
 	multiplayer.multiplayer_peer = peer
+	camera.free_mode = true
 	$UI.hide()
 
 func add_player(id: int):
@@ -56,3 +57,8 @@ func remove_player(id: int):
 	var p = players.get_node_or_null(str(id))
 	if p:
 		p.queue_free()
+
+func _on_surveillance_clicked(cam: Area2D):
+	if not camera.free_mode:
+		return
+	cam.set_active(not cam.active)
