@@ -36,12 +36,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"default",
-"speed": 5.0
-}, {
-"frames": [],
-"loop": 1,
-"name": &"new_animation",
-"speed": 5.0
+"speed": 10.0
 }]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_y25gk"]
@@ -57,6 +52,7 @@ script = ExtResource("1_y25gk")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=661912231]
 sprite_frames = SubResource("SpriteFrames_7bhcb")
+autoplay = "default"
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1823618653]
 replication_config = SubResource("SceneReplicationConfig_y25gk")
