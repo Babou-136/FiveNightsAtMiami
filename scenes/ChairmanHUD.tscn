@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dfxu8qnxs2wqw"]
+
+[ext_resource type="Script" uid="uid://dx87q13unhopq" path="res://scripts/chairman.gd" id="2_kp6oj"]
+
+[node name="ChairmanHUD" type="Control" unique_id=1467696325]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Chairman" type="CanvasLayer" parent="." unique_id=198308229]
+script = ExtResource("2_kp6oj")
+
+[node name="freeze_button" type="Button" parent="Chairman" unique_id=1594780208]
+offset_left = 456.0
+offset_top = 15.0
+offset_right = 618.0
+offset_bottom = 99.0
+text = "Freeze"
+
+[connection signal="pressed" from="Chairman/freeze_button" to="Chairman" method="_on_freeze_button_pressed"]
