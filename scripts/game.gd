@@ -6,8 +6,15 @@ const PORT = 7777
 @onready var players = $Players
 
 func _on_host_button_pressed():
+	print("HOST CLIQUÉ")
+
 	var peer = ENetMultiplayerPeer.new()
-	peer.create_server(PORT, 4)
+	var error = peer.create_server(PORT, 4)
+
+	if error != OK:
+		print("Erreur serveur : ", error)
+		return
+
 	multiplayer.multiplayer_peer = peer
 
 	multiplayer.peer_connected.connect(add_player)
@@ -16,9 +23,17 @@ func _on_host_button_pressed():
 	add_player(1)
 	$UI.hide()
 
+
 func _on_join_button_pressed():
+	print("JOIN CLIQUÉ")
+
 	var peer = ENetMultiplayerPeer.new()
-	peer.create_client($UI/IP.text, PORT)
+	var error = peer.create_client($UI/IP.text, PORT)
+
+	if error != OK:
+		print("Erreur client : ", error)
+		return
+
 	multiplayer.multiplayer_peer = peer
 	$UI.hide()
 
