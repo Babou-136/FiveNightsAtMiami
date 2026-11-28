@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://d087xlnqpehvl"]
+
+[ext_resource type="Script" uid="uid://bx258gprwd0mm" path="res://scripts/game.gd" id="1_kmmbl"]
+[ext_resource type="PackedScene" uid="uid://dfxu8qnxs2wqw" path="res://scenes/ChairmanHUD.tscn" id="2_6pc5l"]
+[ext_resource type="Script" uid="uid://bb5wp5uwdjs16" path="res://scripts/camera_follow.gd" id="2_8nskr"]
+[ext_resource type="PackedScene" uid="uid://xjd47qjwjhy6" path="res://scenes/ennemy.tscn" id="2_hf1hl"]
+[ext_resource type="PackedScene" uid="uid://br5r7sm4bujhi" path="res://scenes/Collision.tscn" id="4_8nskr"]
+
+[node name="GameFlo" type="Node2D" unique_id=1833812860]
+script = ExtResource("1_kmmbl")
+
+[node name="ChairmanHUD" parent="." unique_id=1467696325 instance=ExtResource("2_6pc5l")]
+
+[node name="Players" type="Node2D" parent="." unique_id=683233846]
+position = Vector2(141, 78)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1937637651]
+position = Vector2(143, 79)
+zoom = Vector2(4, 4)
+script = ExtResource("2_8nskr")
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=922692127]
+_spawnable_scenes = PackedStringArray("uid://bohjv2f6ybyx0")
+spawn_path = NodePath("../Players")
+
+[node name="Ennemy" parent="." unique_id=1007250275 instance=ExtResource("2_hf1hl")]
+position = Vector2(140, 23)
+
+[node name="UI" type="VBoxContainer" parent="." unique_id=1357850596]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="JoinButton" type="Button" parent="UI" unique_id=967794427]
+layout_mode = 2
+text = "Join"
+
+[node name="HostButton" type="Button" parent="UI" unique_id=2059810065]
+layout_mode = 2
+text = "Host"
+
+[node name="IP" type="LineEdit" parent="UI" unique_id=1291563428]
+layout_mode = 2
+text = "127.0.0.1"
+
+[node name="Collision" parent="." unique_id=368935787 instance=ExtResource("4_8nskr")]
+position = Vector2(286, 63)
+
+[connection signal="pressed" from="UI/JoinButton" to="." method="_on_join_button_pressed"]
+[connection signal="pressed" from="UI/HostButton" to="." method="_on_host_button_pressed"]

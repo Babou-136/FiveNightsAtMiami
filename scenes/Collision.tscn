@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://br5r7sm4bujhi"]
+
+[ext_resource type="Texture2D" uid="uid://bf7i06bgoxpk7" path="res://icon.svg" id="1_3ec0g"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eu03c"]
+size = Vector2(119, 121)
+
+[node name="Collision" type="Node2D" unique_id=368935787]
+
+[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=976712285]
+gravity_scale = 0.0
+lock_rotation = true
+freeze = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=1632577558]
+position = Vector2(-0.5, -0.5)
+shape = SubResource("RectangleShape2D_eu03c")
+
+[node name="Sprite2D" type="Sprite2D" parent="RigidBody2D" unique_id=1000296079]
+texture = ExtResource("1_3ec0g")

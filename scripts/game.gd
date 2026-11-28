@@ -4,6 +4,7 @@ const PORT = 7777
 
 @export var player_scene: PackedScene = preload("res://scenes/player.tscn")
 @onready var players = $Players
+@onready var camera = $Camera2D
 
 func _on_host_button_pressed():
 	print("HOST CLIQUÉ")
@@ -22,7 +23,12 @@ func _on_host_button_pressed():
 
 	add_player(1)
 	$UI.hide()
-
+	
+func _on_player_added(node: Node):
+	if node.name == "1":
+		camera.target = node
+	if camera.free_mode:
+		camera.global_position = node.global_position
 
 func _on_join_button_pressed():
 	print("JOIN CLIQUÉ")
