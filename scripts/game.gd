@@ -7,6 +7,7 @@ const PORT = 7777
 @onready var camera = $Camera2D
 
 func _ready():
+	players.child_entered_tree.connect(_on_player_added)
 	$BulletSpawner.set_multiplayer_authority(1)
 	for cam in get_tree().get_nodes_in_group("surveillance_cameras"):
 		cam.camera_clicked.connect(_on_surveillance_clicked)
