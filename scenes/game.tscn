@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dyyolt0u03vq8"]
 
-[ext_resource type="Script" uid="uid://bx258gprwd0mm" path="res://scripts/game.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://c28sa3y43jiqe" path="res://scripts/game.gd" id="1_script"]
 [ext_resource type="PackedScene" uid="uid://xjd47qjwjhy6" path="res://scenes/ennemy.tscn" id="3_enemy"]
 
 [node name="Game" type="Node2D" unique_id=268758939]
@@ -35,6 +35,10 @@ text = "Host"
 [node name="IP" type="LineEdit" parent="UI" unique_id=454587117]
 layout_mode = 2
 text = "127.0.0.1"
+
+[node name="BulletSpawner" type="MultiplayerSpawner" parent="." unique_id=1051220120]
+_spawnable_scenes = PackedStringArray("uid://khpbtrlu6m0e")
+spawn_path = NodePath(".")
 
 [connection signal="pressed" from="UI/JoinButton" to="." method="_on_join_button_pressed"]
 [connection signal="pressed" from="UI/HostButton" to="." method="_on_host_button_pressed"]
