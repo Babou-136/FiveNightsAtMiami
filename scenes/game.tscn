@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://c28sa3y43jiqe" path="res://scripts/game.gd" id="1_script"]
 [ext_resource type="Script" uid="uid://bb5wp5uwdjs16" path="res://scripts/camera_follow.gd" id="2_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://xjd47qjwjhy6" path="res://scenes/ennemy.tscn" id="3_enemy"]
+[ext_resource type="PackedScene" uid="uid://dng6eevd21ugo" path="res://HackingSystem/hacker_controller.tscn" id="5_iywne"]
 [ext_resource type="PackedScene" uid="uid://7p8vpbero7uk" path="res://scenes/SecurityCamera.tscn" id="5_p57ef"]
 
 [node name="Game" type="Node2D" unique_id=268758939]
@@ -45,6 +46,8 @@ spawn_path = NodePath(".")
 
 [node name="SecurityCamera" parent="." unique_id=907567416 instance=ExtResource("5_p57ef")]
 position = Vector2(51, 126)
+
+[node name="HackerController" parent="." unique_id=998593682 instance=ExtResource("5_iywne")]
 
 [connection signal="pressed" from="UI/JoinButton" to="." method="_on_join_button_pressed"]
 [connection signal="pressed" from="UI/HostButton" to="." method="_on_host_button_pressed"]

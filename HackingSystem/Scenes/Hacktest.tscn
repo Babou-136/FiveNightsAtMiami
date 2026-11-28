@@ -5,11 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://xjd47qjwjhy6" path="res://scenes/ennemy.tscn" id="3_plgni"]
 [ext_resource type="PackedScene" uid="uid://br5r7sm4bujhi" path="res://scenes/Collision.tscn" id="4_cf50e"]
 [ext_resource type="PackedScene" uid="uid://7p8vpbero7uk" path="res://scenes/SecurityCamera.tscn" id="5_7l6jp"]
-[ext_resource type="Script" uid="uid://bf7sdfvgsxbh6" path="res://HackingSystem/Scenes/hacker_controller.gd" id="6_37an7"]
-[ext_resource type="PackedScene" uid="uid://dc086cinrms1w" path="res://HackingSystem/hacker_ui.tscn" id="6_p7k4n"]
-[ext_resource type="PackedScene" uid="uid://bwcx2015r7f22" path="res://HackingSystem/Scenes/HackerStats.tscn" id="7_p7k4n"]
-[ext_resource type="Script" uid="uid://chg26gmbgca70" path="res://HackingSystem/Scripts/hacker_stats.gd" id="8_37an7"]
-[ext_resource type="Script" uid="uid://bfhtp1yyjbvjv" path="res://HackingSystem/hacker_ui.gd" id="8_kck14"]
+[ext_resource type="PackedScene" uid="uid://dng6eevd21ugo" path="res://HackingSystem/hacker_controller.tscn" id="6_d8cl8"]
 
 [node name="Game" type="Node2D" unique_id=268758939]
 script = ExtResource("1_hedx0")
@@ -55,15 +51,7 @@ position = Vector2(286, 63)
 [node name="SecurityCamera" parent="." unique_id=907567416 instance=ExtResource("5_7l6jp")]
 position = Vector2(51, 126)
 
-[node name="HackerController" type="Node" parent="." unique_id=356180475]
-script = ExtResource("6_37an7")
-
-[node name="HackerUI" parent="HackerController" unique_id=941660912 instance=ExtResource("6_p7k4n")]
-visible = false
-script = ExtResource("8_kck14")
-
-[node name="HackerStats" parent="HackerController" unique_id=666670153 instance=ExtResource("7_p7k4n")]
-script = ExtResource("8_37an7")
+[node name="HackerController" parent="." unique_id=998593682 instance=ExtResource("6_d8cl8")]
 
 [connection signal="pressed" from="UI/JoinButton" to="." method="_on_join_button_pressed"]
 [connection signal="pressed" from="UI/HostButton" to="." method="_on_host_button_pressed"]

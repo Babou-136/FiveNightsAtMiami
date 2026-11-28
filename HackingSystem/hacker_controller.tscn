@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dng6eevd21ugo"]
+
+[ext_resource type="Script" uid="uid://bf7sdfvgsxbh6" path="res://HackingSystem/Scenes/hacker_controller.gd" id="1_kx44y"]
+[ext_resource type="PackedScene" uid="uid://dc086cinrms1w" path="res://HackingSystem/UI/hacker_ui.tscn" id="2_pxtyw"]
+[ext_resource type="Script" uid="uid://bfhtp1yyjbvjv" path="res://HackingSystem/UI/hacker_ui.gd" id="3_u6w8f"]
+[ext_resource type="PackedScene" uid="uid://bwcx2015r7f22" path="res://HackingSystem/Scenes/HackerStats.tscn" id="4_0rmke"]
+[ext_resource type="Script" uid="uid://chg26gmbgca70" path="res://HackingSystem/Scripts/hacker_stats.gd" id="5_bepy7"]
+
+[node name="HackerController" type="Node" unique_id=998593682]
+script = ExtResource("1_kx44y")
+
+[node name="HackerUI" parent="." unique_id=941660912 instance=ExtResource("2_pxtyw")]
+visible = false
+script = ExtResource("3_u6w8f")
+
+[node name="HackerStats" parent="." unique_id=666670153 instance=ExtResource("4_0rmke")]
+script = ExtResource("5_bepy7")
