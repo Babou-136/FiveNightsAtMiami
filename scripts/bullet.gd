@@ -2,7 +2,7 @@ extends Node2D
 
 @onready var ray_cast_2d = $RayCast2D
 
-const SPEED: int = 300
+@export var SPEED: int = 1000
 
 func _process(delta: float) -> void:
 	position += transform.x * SPEED * delta

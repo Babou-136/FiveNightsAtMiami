@@ -5,6 +5,7 @@ const PORT = 7777
 @export var player_scene: PackedScene = preload("res://scenes/player.tscn")
 @onready var players = $Players
 @onready var camera = $Camera2D
+@onready var hacker_controller = $HackerController
 
 func _ready():
 	players.child_entered_tree.connect(_on_player_added)
@@ -23,6 +24,7 @@ func _on_host_button_pressed():
 		return
 
 	multiplayer.multiplayer_peer = peer
+	hacker_controller.set_hacker_mode(false)
 
 	camera.free_mode = false
 	add_player(1)
@@ -45,6 +47,7 @@ func _on_join_button_pressed():
 		return
 
 	multiplayer.multiplayer_peer = peer
+	hacker_controller.set_hacker_mode(true)
 	camera.free_mode = true
 	$UI.hide()
 
