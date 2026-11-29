@@ -8,6 +8,7 @@ var connected_cam: Area2D = null
 @onready var camera = $Camera2D
 @onready var fog: VisionFog = $VisionFog
 @onready var hacker_controller = $HackerController
+@onready var audio_entry = $audio_entry
 
 func _ready():
 	players.child_entered_tree.connect(_on_player_added)
@@ -17,7 +18,7 @@ func _ready():
 
 func _on_host_button_pressed():
 	print("HOST CLIQUÉ")
-
+	audio_entry.play()
 	var peer = ENetMultiplayerPeer.new()
 	var error = peer.create_server(PORT, 4)
 
@@ -40,6 +41,7 @@ func _on_player_added(node: Node):
 
 func _on_join_button_pressed():
 	print("JOIN CLIQUÉ")
+	audio_entry.play()
 
 	var peer = ENetMultiplayerPeer.new()
 	var error = peer.create_client($UILayer/UI/IP.text, PORT)

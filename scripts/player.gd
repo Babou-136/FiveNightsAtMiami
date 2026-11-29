@@ -13,6 +13,8 @@ var vision_buffs := 0
 var base_fov := 90.0
 var base_rays := 48
 
+@onready var player_death = $player_death
+
 func _enter_tree():
 	set_multiplayer_authority(name.to_int())
 	
@@ -45,6 +47,11 @@ func _physics_process(_delta):
 func kill():
 	if dead:
 		return
+	dead = true
+	hide()
+	velocity = Vector2.ZERO
+	player_death.play()
+	await player_death.finished
 	queue_free()
 
 @rpc("any_peer", "call_remote", "reliable")

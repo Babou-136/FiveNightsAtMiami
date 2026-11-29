@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://1krkm7vq8feh" path="res://assets/player.png" id="2_rsyu2"]
 [ext_resource type="PackedScene" uid="uid://b0cgc33d22ktb" path="res://HackingSystem/Component/hack_component.tscn" id="3_rsyu2"]
 [ext_resource type="Script" uid="uid://bfk186abglir0" path="res://scripts/attack_range.gd" id="6_bxvsj"]
+[ext_resource type="AudioStream" uid="uid://d3cwlgdkeyyqb" path="res://assets/Ennemy death.ogg" id="6_hkdl5"]
 [ext_resource type="Script" uid="uid://bmgrjlxv0amyt" path="res://scripts/vision_range.gd" id="7_40eh0"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7bhcb"]
@@ -76,6 +77,9 @@ collision_mask = 3
 [node name="RayCast2D3" type="RayCast2D" parent="VisionRange" unique_id=356037990]
 target_position = Vector2(0, -240)
 collision_mask = 3
+
+[node name="enemy_death" type="AudioStreamPlayer2D" parent="." unique_id=6740941]
+stream = ExtResource("6_hkdl5")
 
 [connection signal="body_entered" from="AttackRange" to="AttackRange" method="_on_body_entered"]
 [connection signal="body_exited" from="AttackRange" to="AttackRange" method="_on_body_exited"]

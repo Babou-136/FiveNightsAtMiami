@@ -15,6 +15,7 @@
 [ext_resource type="StyleBox" uid="uid://mcjw142m5clb" path="res://Hover.tres" id="7_vyvb1"]
 [ext_resource type="PackedScene" uid="uid://yboqdd1nf2j2" path="res://scenes/fruit.tscn" id="14_ivanj"]
 [ext_resource type="PackedScene" uid="uid://35kjumo7rm42" path="res://scenes/gasTank.tscn" id="15_3620a"]
+[ext_resource type="AudioStream" uid="uid://fqtcc2ilp2mr" path="res://assets/Main screen welcome.ogg" id="16_vyvb1"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l7dyr"]
 texture = ExtResource("5_3620a")
@@ -116,8 +117,8 @@ _spawnable_scenes = PackedStringArray("uid://bohjv2f6ybyx0")
 spawn_path = NodePath("../Players")
 
 [node name="Ennemy" parent="." unique_id=1007250275 instance=ExtResource("2_hf1hl")]
-position = Vector2(159.99998, 15.999985)
-rotation = -3.127865
+position = Vector2(434, 225.00003)
+rotation = -1.5813067
 collision_layer = 3
 collision_mask = 3
 
@@ -143,6 +144,9 @@ position = Vector2(398, 215)
 
 [node name="GasTank" parent="." unique_id=981044560 instance=ExtResource("15_3620a")]
 position = Vector2(492, 93)
+
+[node name="audio_entry" type="AudioStreamPlayer2D" parent="." unique_id=144701734]
+stream = ExtResource("16_vyvb1")
 
 [connection signal="pressed" from="UILayer/UI/HostButton" to="." method="_on_host_button_pressed"]
 [connection signal="pressed" from="UILayer/UI/JoinButton" to="." method="_on_join_button_pressed"]
