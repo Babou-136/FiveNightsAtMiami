@@ -39,17 +39,31 @@ func select_target() -> void:
 	var results = space_state.intersect_point(query)
 
 	if results.is_empty():
+		print("pas de target")
 		deselect_target()
 		return
 
 	var target = results[0].collider
-	var hack_component = target.get_node_or_null("HackComponent")
+	var hack_component = null
+
+	var current = target
+
+	while current != null:
+		hack_component = current.get_node_or_null("HackComponent")
+
+		if hack_component != null:
+			target = current
+			break
+
+		current = current.get_parent()
 
 	if hack_component == null:
+		print("pas de hack component")
 		deselect_target()
 		return
 
 	current_target = target
+	print("target trouvée", target)
 	hacker_ui.open_quickhack_menu(
 		target,
 		hack_component.get_available_hacks()
@@ -68,6 +82,8 @@ func _on_quickhack_selected(hack: QuickhackData) -> void:
 		return
 
 	hack.execute(current_target)
+
+	deselect_target()
 	
 func set_hacker_mode(enabled: bool) -> void:
 	hacker_ui.visible = enabled
