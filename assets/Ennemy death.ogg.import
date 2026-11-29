@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://d3cwlgdkeyyqb"
+path="res://.godot/imported/Ennemy death.ogg-f6938cd44bac104c00c9cbd8bad7f63d.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/Ennemy death.ogg"
+dest_files=["res://.godot/imported/Ennemy death.ogg-f6938cd44bac104c00c9cbd8bad7f63d.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

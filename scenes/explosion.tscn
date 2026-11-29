@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://baypr2pjao5d3" path="res://assets/exp2.png" id="1_17npe"]
 [ext_resource type="Script" uid="uid://dirxti7uggfhv" path="res://scripts/explosion.gd" id="1_nfeox"]
+[ext_resource type="AudioStream" uid="uid://ckqdol6gtvdlc" path="res://assets/Explosion.ogg" id="3_aw4cw"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nfeox"]
 atlas = ExtResource("1_17npe")
@@ -137,3 +138,6 @@ animation = &"explosion"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=767332531]
 shape = SubResource("CircleShape2D_h8r02")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1294474115]
+stream = ExtResource("3_aw4cw")
