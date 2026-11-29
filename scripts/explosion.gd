@@ -7,6 +7,7 @@ extends Node2D
 @onready var area: Area2D = $Area2D
 @onready var collision_shape: CollisionShape2D = $Area2D/CollisionShape2D
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var sound: AudioStreamPlayer2D = $AudioStreamPlayer2D
 
 
 func _ready() -> void:
@@ -21,6 +22,7 @@ func _ready() -> void:
 	sprite.play("explosion")
 
 	sprite.animation_finished.connect(_on_animation_finished)
+	sound.play()
 
 func _physics_process(_delta: float) -> void:
 	var bodies = area.get_overlapping_bodies()
@@ -31,4 +33,9 @@ func _physics_process(_delta: float) -> void:
 
 
 func _on_animation_finished() -> void:
+	sprite.hide()
+	area.set_deferred("monitoring", false)
+	set_physics_process(false)
+	if sound.playing:
+		await sound.finished
 	queue_free()
