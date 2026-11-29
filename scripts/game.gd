@@ -9,9 +9,20 @@ var connected_cam: Area2D = null
 @onready var fog: VisionFog = $VisionFog
 @onready var hacker_controller = $HackerController
 @onready var audio_entry = $audio_entry
+@export var respawn_delay := 0.05
+
+func _on_player_exiting(node: Node):
+	if not multiplayer.is_server() or node.name != "1":
+		return
+	if not is_inside_tree():
+		return
+	await get_tree().create_timer(respawn_delay).timeout
+	if is_inside_tree() and players.get_node_or_null("1") == null:
+		add_player(1)
 
 func _ready():
 	players.child_entered_tree.connect(_on_player_added)
+	players.child_exiting_tree.connect(_on_player_exiting)
 	$BulletSpawner.set_multiplayer_authority(1)
 	for cam in get_tree().get_nodes_in_group("surveillance_cameras"):
 		cam.camera_clicked.connect(_on_surveillance_clicked)
@@ -35,6 +46,7 @@ func _on_host_button_pressed():
 
 func _on_player_added(node: Node):
 	if node.name == "1":
+		fog.reset()
 		camera.target = node
 		if camera.free_mode:
 			camera.global_position = node.global_position

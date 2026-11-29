@@ -7,13 +7,20 @@ extends CharacterBody2D
 @onready var attack_range: Area2D = $AttackRange
 @onready var detection_range: Area2D = $VisionRange
 @onready var enemy_death = $enemy_death
+@onready var cévré = $cévré
 const BULLET = preload("res://scenes/bullet.tscn")
 
+var player_in_sight := false
 var dead = false
 var bullet_counter = 0
 
+func _on_vision_range_body_exited(body: Node2D) -> void:
+	if body.is_in_group("player"):
+		player_in_sight = false
+
 func _ready():
 	add_to_group("enemies")
+	detection_range.body_exited.connect(_on_vision_range_body_exited)
 
 @rpc("any_peer", "call_remote", "reliable")
 func request_disable(duration: float) -> void:
@@ -83,6 +90,10 @@ func _on_attack_range_player_detected(body: Node2D) -> void:
 func _on_vision_range_player_detected(body: Node2D) -> void:
 	if dead or is_disabled:
 		return
+
+	if not player_in_sight:
+		player_in_sight = true
+		cévré.play()
 
 	if attack_range.overlaps_body(body):
 		return
