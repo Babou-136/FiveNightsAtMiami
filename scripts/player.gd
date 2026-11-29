@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 const SPEED = 250.0
+var speed_multiplier := 1.0
 
 const BULLET = preload("res://scenes/bullet.tscn")
 var dead = false
@@ -26,7 +27,7 @@ func _physics_process(_delta):
 		else:
 			request_shoot.rpc_id(1, global_position, direction.angle())
 	var dir = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
-	velocity = dir * SPEED
+	velocity = dir * SPEED * speed_multiplier	
 	look_at(get_global_mouse_position())
 	rotation += deg_to_rad(90)
 	move_and_slide()
@@ -49,3 +50,10 @@ func spawn_bullet(pos: Vector2, angle: float):
 	bullet.position = pos
 	bullet.rotation = angle
 	get_tree().current_scene.get_node("BulletSpawner").add_child(bullet)
+
+func apply_buff(type: String, amount: float, duration: float):
+	match type:
+		"speed":
+			speed_multiplier += amount
+			await get_tree().create_timer(duration).timeout
+			speed_multiplier -= amount
