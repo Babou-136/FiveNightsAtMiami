@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="FiveNightsAtMiami"
-run/main_scene="uid://cvxkn5q7owfxk"
+run/main_scene="uid://d087xlnqpehvl"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 

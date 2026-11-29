@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://5hevdxr4fws8" path="res://scripts/security_camera.gd" id="1_g0mqf"]
 [ext_resource type="Texture2D" uid="uid://dhfyde48gcb4b" path="res://assets/camera_green.png" id="2_258q6"]
+[ext_resource type="Script" uid="uid://8ism6tepsd5q" path="res://scripts/vision_cone.gd" id="3_258q6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eu03c"]
 
@@ -13,3 +14,7 @@ texture = ExtResource("2_258q6")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=724967253]
 shape = SubResource("RectangleShape2D_eu03c")
+
+[node name="VisionCone" type="Node2D" parent="." unique_id=1139508720]
+script = ExtResource("3_258q6")
+metadata/_custom_type_script = "uid://8ism6tepsd5q"

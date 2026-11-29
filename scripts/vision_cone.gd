@@ -3,13 +3,16 @@ extends Node2D
 
 @export var fov_degrees := 90.0
 @export var view_distance := 400.0
-@export var ray_count := 48
-@export_flags_2d_physics var wall_mask := 4
-@export var debug_draw := true
+@export var ray_count := 200
+@export_flags_2d_physics var wall_mask := 4    # couche 3 : murs
+@export var compute_polygon := true            # recalculé à chaque frame
+@export var debug_draw := false                # le jaune de test
 
-var polygon := PackedVector2Array()
+var polygon := PackedVector2Array()    # points en coordonnées locales
 
 func _physics_process(_delta):
+	if not compute_polygon:
+		return
 	_update_polygon()
 	if debug_draw:
 		queue_redraw()

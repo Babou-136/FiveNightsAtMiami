@@ -3,8 +3,10 @@ extends Node2D
 const PORT = 7777
 
 @export var player_scene: PackedScene = preload("res://scenes/player.tscn")
+var connected_cam: Area2D = null
 @onready var players = $Players
 @onready var camera = $Camera2D
+@onready var fog: VisionFog = $VisionFog
 @onready var hacker_controller = $HackerController
 
 func _ready():
@@ -28,8 +30,8 @@ func _on_host_button_pressed():
 
 	camera.free_mode = false
 	add_player(1)
-	$UI.hide()
-	
+	$UILayer.hide()
+
 func _on_player_added(node: Node):
 	if node.name == "1":
 		camera.target = node
@@ -40,8 +42,8 @@ func _on_join_button_pressed():
 	print("JOIN CLIQUÉ")
 
 	var peer = ENetMultiplayerPeer.new()
-	var error = peer.create_client($UI/IP.text, PORT)
-
+	var error = peer.create_client($UILayer/UI/IP.text, PORT)
+  
 	if error != OK:
 		print("Erreur client : ", error)
 		return
@@ -49,13 +51,36 @@ func _on_join_button_pressed():
 	multiplayer.multiplayer_peer = peer
 	hacker_controller.set_hacker_mode(true)
 	camera.free_mode = true
-	$UI.hide()
+	for n in get_tree().get_nodes_in_group("chairman_visible"):
+		n.z_index = 200
+	$UILayer.hide()
 
 func add_player(id: int):
 	var p = player_scene.instantiate()
 	p.name = str(id)
 	p.position = Vector2(0, 0)
 	players.add_child(p)
+
+func _physics_process(_delta):
+	var live := []
+	var p = players.get_node_or_null("1")
+	if p:
+		var pc: VisionCone = p.get_node("VisionCone")
+		fog.explore(pc)
+		live.append(pc)
+	if connected_cam:
+		var cc: VisionCone = connected_cam.get_node("VisionCone")
+		fog.explore(cc)
+		live.append(cc)
+	fog.show_live(live)
+	for e in get_tree().get_nodes_in_group("enemies"):
+		e.visible = _seen_by_any(e.global_position, live)
+
+func _seen_by_any(point: Vector2, cones: Array) -> bool:
+	for c in cones:
+		if c.can_see(point):
+			return true
+	return false
 
 func remove_player(id: int):
 	var p = players.get_node_or_null(str(id))
@@ -65,4 +90,10 @@ func remove_player(id: int):
 func _on_surveillance_clicked(cam: Area2D):
 	if not camera.free_mode:
 		return
-	cam.set_active(not cam.active)
+	if connected_cam:
+		connected_cam.set_active.rpc(false)
+	if cam == connected_cam:
+		connected_cam = null
+	else:
+		connected_cam = cam
+		cam.set_active.rpc(true)
