@@ -11,6 +11,9 @@ const BULLET = preload("res://scenes/bullet.tscn")
 var dead = false
 var bullet_counter = 0
 
+func _ready():
+	add_to_group("enemies")
+
 @rpc("any_peer", "call_remote", "reliable")
 func request_disable(duration: float) -> void:
 	if not multiplayer.is_server():
