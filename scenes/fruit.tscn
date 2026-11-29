@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://yboqdd1nf2j2"]
 
-[ext_resource type="Script" uid="uid://0hutlr4kljc6" path="res://scenes/fruit.gd" id="1_lfepc"]
-[ext_resource type="Texture2D" uid="uid://b6hl16p70qf5e" path="res://assets/gas_tank.png" id="2_yvtr8"]
+[ext_resource type="Script" uid="uid://bpm6r2jlraodx" path="res://scenes/fruit.gd" id="1_lfepc"]
+[ext_resource type="Texture2D" uid="uid://blom8rf32dojt" path="res://assets/fruit_batket.png" id="2_yvtr8"]
+[ext_resource type="AudioStream" uid="uid://bricamh52qvxx" path="res://assets/Eating sound.ogg" id="3_t2alg"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_eu03c"]
 
@@ -14,3 +15,6 @@ texture = ExtResource("2_yvtr8")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=717271234]
 shape = SubResource("CircleShape2D_eu03c")
+
+[node name="eat_sound" type="AudioStreamPlayer2D" parent="." unique_id=1569022979]
+stream = ExtResource("3_t2alg")
