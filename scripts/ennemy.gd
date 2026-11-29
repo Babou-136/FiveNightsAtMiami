@@ -8,6 +8,7 @@ extends CharacterBody2D
 @onready var detection_range: Area2D = $VisionRange
 @onready var enemy_death = $enemy_death
 @onready var cévré = $cévré
+signal death
 const BULLET = preload("res://scenes/bullet.tscn")
 
 var player_in_sight := false
@@ -64,6 +65,7 @@ func kill():
 	set_deferred("collision_layer", 0)
 	set_deferred("collision_mask", 0)
 	enemy_death.play()
+	death.emit()
 	await enemy_death.finished
 	queue_free()
 

@@ -7,6 +7,7 @@ var shoot_timer := 0.0
 
 const BULLET = preload("res://scenes/bullet.tscn")
 var dead = false
+var freeze = false
 var bullet_counter = 0
 var fire_rate_multiplier := 1.0
 var vision_buffs := 0
@@ -24,7 +25,7 @@ func _ready():
 	add_to_group("player")
 
 func _physics_process(_delta):
-	if dead:
+	if dead or freeze:
 		return
 	if not is_multiplayer_authority():
 		return
@@ -45,7 +46,7 @@ func _physics_process(_delta):
 	move_and_slide()
 
 func kill():
-	if dead:
+	if dead or freeze:
 		return
 	dead = true
 	hide()
@@ -53,6 +54,11 @@ func kill():
 	player_death.play()
 	await player_death.finished
 	queue_free()
+
+func freezed():
+	freeze = true
+	hide()
+	velocity = Vector2.ZERO
 
 @rpc("any_peer", "call_remote", "reliable")
 func request_shoot(pos: Vector2, angle: float):
