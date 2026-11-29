@@ -13,6 +13,8 @@
 [ext_resource type="StyleBox" uid="uid://2mnc0jb8ftrh" path="res://Pressed.tres" id="6_3620a"]
 [ext_resource type="Script" uid="uid://blvl2rtj80qkh" path="res://scripts/vision_fog.gd" id="6_h8ap5"]
 [ext_resource type="StyleBox" uid="uid://mcjw142m5clb" path="res://Hover.tres" id="7_vyvb1"]
+[ext_resource type="PackedScene" uid="uid://yboqdd1nf2j2" path="res://scenes/fruit.tscn" id="14_ivanj"]
+[ext_resource type="PackedScene" uid="uid://35kjumo7rm42" path="res://scenes/gasTank.tscn" id="15_3620a"]
 
 [node name="GameFlo" type="Node2D" unique_id=1833812860]
 script = ExtResource("1_kmmbl")
@@ -102,6 +104,12 @@ position = Vector2(767, 122)
 script = ExtResource("6_h8ap5")
 level_rect = Rect2(0, 0, 2048, 2048)
 resolution = 1.0
+
+[node name="Fruit" parent="." unique_id=1337690589 instance=ExtResource("14_ivanj")]
+position = Vector2(398, 215)
+
+[node name="GasTank" parent="." unique_id=981044560 instance=ExtResource("15_3620a")]
+position = Vector2(492, 93)
 
 [connection signal="pressed" from="UILayer/CenterContainer/UI/HostButton" to="." method="_on_host_button_pressed"]
 [connection signal="pressed" from="UILayer/CenterContainer/UI/JoinButton" to="." method="_on_join_button_pressed"]
