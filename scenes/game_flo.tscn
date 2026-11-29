@@ -18,6 +18,8 @@
 [ext_resource type="PackedScene" uid="uid://35kjumo7rm42" path="res://scenes/gasTank.tscn" id="15_3620a"]
 [ext_resource type="AudioStream" uid="uid://fqtcc2ilp2mr" path="res://assets/Main screen welcome.ogg" id="16_vyvb1"]
 [ext_resource type="AudioStream" uid="uid://bl0n8vuf4j4sk" path="res://assets/Victory.ogg" id="18_jtd54"]
+[ext_resource type="PackedScene" uid="uid://dc13ma6fqqknl" path="res://scenes/bouquin.tscn" id="19_sthrx"]
+[ext_resource type="PackedScene" uid="uid://cnoyjgmdacysx" path="res://scenes/book_ui.tscn" id="20_4inbw"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l7dyr"]
 texture = ExtResource("5_3620a")
@@ -159,10 +161,28 @@ rotation = -3.150331
 collision_layer = 3
 collision_mask = 3
 
+[node name="Ennemy2" parent="." unique_id=2098861982 instance=ExtResource("2_hf1hl")]
+position = Vector2(744, 136.00002)
+rotation = -2.4825957
+collision_layer = 3
+collision_mask = 3
+
+[node name="Ennemy3" parent="." unique_id=1581985391 instance=ExtResource("2_hf1hl")]
+position = Vector2(520, 96.00001)
+rotation = -5.1012654
+collision_layer = 3
+collision_mask = 3
+
 [node name="HackerController" parent="." unique_id=998593682 instance=ExtResource("5_br36p")]
 
 [node name="SecurityCamera" parent="." unique_id=907567416 instance=ExtResource("5_6pc5l")]
 position = Vector2(426, 203)
+
+[node name="SecurityCamera2" parent="." unique_id=1843874515 instance=ExtResource("5_6pc5l")]
+position = Vector2(648, 136)
+
+[node name="SecurityCamera3" parent="." unique_id=252728809 instance=ExtResource("5_6pc5l")]
+position = Vector2(448, 96)
 
 [node name="BulletSpawner" type="MultiplayerSpawner" parent="." unique_id=145546621]
 _spawnable_scenes = PackedStringArray("uid://khpbtrlu6m0e")
@@ -179,6 +199,9 @@ resolution = 1.0
 [node name="Fruit" parent="." unique_id=1337690589 instance=ExtResource("14_ivanj")]
 position = Vector2(398, 215)
 
+[node name="Fruit3" parent="." unique_id=676728890 instance=ExtResource("14_ivanj")]
+position = Vector2(592, 328)
+
 [node name="GasTank" parent="." unique_id=981044560 instance=ExtResource("15_3620a")]
 position = Vector2(492, 93)
 
@@ -190,6 +213,10 @@ position = Vector2(451, 341)
 
 [node name="audio_win" type="AudioStreamPlayer2D" parent="." unique_id=1759101921]
 stream = ExtResource("18_jtd54")
+
+[node name="Bouquin" parent="." unique_id=1736778944 instance=ExtResource("19_sthrx")]
+position = Vector2(416, 392)
+ui_scene = ExtResource("20_4inbw")
 
 [connection signal="pressed" from="UILayer/UI/HostButton" to="." method="_on_host_button_pressed"]
 [connection signal="pressed" from="UILayer/UI/JoinButton" to="." method="_on_join_button_pressed"]

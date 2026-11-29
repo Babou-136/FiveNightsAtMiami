@@ -33,7 +33,7 @@ func _ready():
 		e.death.connect(_on_enemy_death)
 
 func _on_enemy_death() -> void:
-	if get_tree().get_nodes_in_group("enemy").is_empty():
+	if get_tree().get_nodes_in_group("enemies").is_empty():
 		victory.rpc()
 
 @rpc("authority", "call_local", "reliable")
