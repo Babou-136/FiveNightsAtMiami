@@ -42,7 +42,7 @@ func _on_join_button_pressed():
 	print("JOIN CLIQUÉ")
 
 	var peer = ENetMultiplayerPeer.new()
-	var error = peer.create_client($UILayer/UI/IP.text, PORT)
+	var error = peer.create_client($UILayer/CenterContainer/UI/IP.text, PORT)
   
 	if error != OK:
 		print("Erreur client : ", error)
