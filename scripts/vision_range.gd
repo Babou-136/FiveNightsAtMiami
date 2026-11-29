@@ -9,7 +9,6 @@ signal player_detected(body: Node2D)
 
 var player: Node2D
 
-
 func _ready() -> void:
 	var enemy := get_parent() as CollisionObject2D
 	for ray in raycasts:

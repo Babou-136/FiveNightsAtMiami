@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dlfqmcwsp4i"]
 
-[ext_resource type="PackedScene" uid="uid://bi5fekrmpqx4m" path="res://scenes/level_creator.tscn" id="1_014kd"]
+[ext_resource type="PackedScene" uid="uid://bd1xbrmfbq7fj" path="res://scenes/level_creator.tscn" id="1_014kd"]
 
 [node name="level1" type="Node2D" unique_id=2083217285]
 

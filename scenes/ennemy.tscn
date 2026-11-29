@@ -3,8 +3,8 @@
 [ext_resource type="Script" uid="uid://bxu3vxnw0furv" path="res://scripts/ennemy.gd" id="1_614tr"]
 [ext_resource type="Texture2D" uid="uid://1krkm7vq8feh" path="res://assets/player.png" id="2_rsyu2"]
 [ext_resource type="PackedScene" uid="uid://b0cgc33d22ktb" path="res://HackingSystem/Component/hack_component.tscn" id="3_rsyu2"]
-[ext_resource type="Script" uid="uid://bfk186abglir0" path="res://scenes/attack_range.gd" id="6_bxvsj"]
-[ext_resource type="Script" uid="uid://bmgrjlxv0amyt" path="res://scenes/vision_range.gd" id="7_40eh0"]
+[ext_resource type="Script" uid="uid://bfk186abglir0" path="res://scripts/attack_range.gd" id="6_bxvsj"]
+[ext_resource type="Script" uid="uid://bmgrjlxv0amyt" path="res://scripts/vision_range.gd" id="7_40eh0"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7bhcb"]
 radius = 14.0
