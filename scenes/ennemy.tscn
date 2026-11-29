@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://bxu3vxnw0furv" path="res://scripts/ennemy.gd" id="1_614tr"]
 [ext_resource type="Texture2D" uid="uid://1krkm7vq8feh" path="res://assets/player.png" id="2_rsyu2"]
 [ext_resource type="PackedScene" uid="uid://b0cgc33d22ktb" path="res://HackingSystem/Component/hack_component.tscn" id="3_rsyu2"]
+[ext_resource type="Script" uid="uid://bfk186abglir0" path="res://scripts/attack_range.gd" id="6_bxvsj"]
+[ext_resource type="Script" uid="uid://bmgrjlxv0amyt" path="res://scripts/vision_range.gd" id="7_40eh0"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7bhcb"]
 radius = 14.0
@@ -31,3 +33,53 @@ texture = ExtResource("2_rsyu2")
 replication_config = SubResource("SceneReplicationConfig_614tr")
 
 [node name="HackComponent" parent="." unique_id=569674808 instance=ExtResource("3_rsyu2")]
+
+[node name="AttackRange" type="Area2D" parent="." unique_id=1361048662]
+collision_mask = 3
+script = ExtResource("6_bxvsj")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="AttackRange" unique_id=1743038899]
+position = Vector2(0, -1)
+polygon = PackedVector2Array(0, -1, 208, -127, 0, -151, -208, -127)
+
+[node name="RayCast2D" type="RayCast2D" parent="AttackRange" unique_id=1984435282]
+position = Vector2(0, -1)
+target_position = Vector2(0, -151)
+collision_mask = 3
+
+[node name="RayCast2D2" type="RayCast2D" parent="AttackRange" unique_id=1939622960]
+position = Vector2(0, -1)
+target_position = Vector2(0, -151)
+collision_mask = 3
+
+[node name="RayCast2D3" type="RayCast2D" parent="AttackRange" unique_id=1242653535]
+position = Vector2(0, -1)
+target_position = Vector2(0, -151)
+collision_mask = 3
+
+[node name="VisionRange" type="Area2D" parent="." unique_id=823470266]
+collision_mask = 3
+script = ExtResource("7_40eh0")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="VisionRange" unique_id=2055388946]
+polygon = PackedVector2Array(-1, -1, -320, -200, 0, -240, 320, -200)
+one_way_collision_margin = 0.0
+
+[node name="RayCast2D" type="RayCast2D" parent="VisionRange" unique_id=1580865968]
+target_position = Vector2(0, -240)
+collision_mask = 3
+
+[node name="RayCast2D2" type="RayCast2D" parent="VisionRange" unique_id=298299211]
+target_position = Vector2(0, -240)
+collision_mask = 3
+
+[node name="RayCast2D3" type="RayCast2D" parent="VisionRange" unique_id=356037990]
+target_position = Vector2(0, -240)
+collision_mask = 3
+
+[connection signal="body_entered" from="AttackRange" to="AttackRange" method="_on_body_entered"]
+[connection signal="body_exited" from="AttackRange" to="AttackRange" method="_on_body_exited"]
+[connection signal="player_detected" from="AttackRange" to="." method="_on_attack_range_player_detected"]
+[connection signal="body_entered" from="VisionRange" to="VisionRange" method="_on_body_entered"]
+[connection signal="body_exited" from="VisionRange" to="VisionRange" method="_on_body_exited"]
+[connection signal="player_detected" from="VisionRange" to="." method="_on_vision_range_player_detected"]

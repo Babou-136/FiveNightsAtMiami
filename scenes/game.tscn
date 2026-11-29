@@ -9,7 +9,7 @@
 [node name="Game" type="Node2D" unique_id=268758939]
 script = ExtResource("1_script")
 
-[node name="Players" type="Node2D" parent="." unique_id=1126374671]
+[node name="Players" type="Node2D" parent="." unique_id=1126374671 groups=["player"]]
 position = Vector2(141, 78)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1642572838]

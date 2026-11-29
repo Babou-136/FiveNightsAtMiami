@@ -8,14 +8,8 @@
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_mnnrj"]
 
-[sub_resource type="Resource" id="Resource_n4lfa"]
+[sub_resource type="Resource" id="Resource_kyvet"]
 script = ExtResource("5_no0wq")
-id = "explode"
-display_name = "Explode"
-description = "Make it go boom"
-cost = 20
-cooldown = 10.0
-duration = 0.5
 metadata/_custom_type_script = "uid://d0ypi5ibqwqs6"
 
 [node name="GasTank" type="Node2D" unique_id=981044560]
@@ -30,4 +24,4 @@ texture = ExtResource("2_03f8i")
 shape = SubResource("CircleShape2D_mnnrj")
 
 [node name="HackComponent" parent="." unique_id=569674808 instance=ExtResource("3_pxrs8")]
-available_hacks = Array[ExtResource("4_im8nd")]([SubResource("Resource_n4lfa")])
+available_hacks = Array[ExtResource("4_im8nd")]([SubResource("Resource_kyvet")])

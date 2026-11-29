@@ -21,8 +21,10 @@ properties/3/path = NodePath("VisionCone:rotation")
 properties/3/spawn = true
 properties/3/replication_mode = 2
 
-[node name="Player" type="CharacterBody2D" unique_id=452992786]
+[node name="Player" type="CharacterBody2D" unique_id=452992786 groups=["player"]]
 z_index = 150
+position = Vector2(0, 1)
+collision_layer = 3
 motion_mode = 1
 script = ExtResource("1_3vyb7")
 
@@ -30,6 +32,7 @@ script = ExtResource("1_3vyb7")
 texture = ExtResource("2_g2els")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=208820334]
+visibility_layer = 3
 position = Vector2(0, 5.5)
 shape = SubResource("RectangleShape2D_yqjtg")
 
