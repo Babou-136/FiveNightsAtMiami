@@ -5,11 +5,13 @@ const PORT = 7777
 @export var player_scene: PackedScene = preload("res://scenes/player.tscn")
 var connected_cam: Area2D = null
 @onready var players = $Players
+@onready var win_layer = $UILayer2
 @onready var camera = $Camera2D
 @onready var fog: VisionFog = $VisionFog
 @onready var hacker_controller = $HackerController
 @onready var audio_entry = $audio_entry
 @export var respawn_delay := 0.05
+@onready var audio_win = $audio_win
 
 func _on_player_exiting(node: Node):
 	if not multiplayer.is_server() or node.name != "1":
@@ -21,11 +23,26 @@ func _on_player_exiting(node: Node):
 		add_player(1)
 
 func _ready():
+	win_layer.hide()
 	players.child_entered_tree.connect(_on_player_added)
 	players.child_exiting_tree.connect(_on_player_exiting)
 	$BulletSpawner.set_multiplayer_authority(1)
 	for cam in get_tree().get_nodes_in_group("surveillance_cameras"):
 		cam.camera_clicked.connect(_on_surveillance_clicked)
+	for e in get_tree().get_nodes_in_group("enemies"):
+		e.death.connect(_on_enemy_death)
+
+func _on_enemy_death() -> void:
+	if get_tree().get_nodes_in_group("enemy").is_empty():
+		victory.rpc()
+
+@rpc("authority", "call_local", "reliable")
+func victory() -> void:
+	for p in players.get_children():
+		p.freezed()
+	win_layer.show()
+	audio_win.play()
+	pass
 
 func _on_host_button_pressed():
 	print("HOST CLIQUÉ")
