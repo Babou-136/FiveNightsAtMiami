@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ExplodeQuickhack" format=3 uid="uid://dd250tk6dfwan"]
+
+[ext_resource type="Script" uid="uid://d0ypi5ibqwqs6" path="res://HackingSystem/Resources/explodeQuickhack.gd" id="1_kyvet"]
+
+[resource]
+script = ExtResource("1_kyvet")
+id = "explode"
+display_name = "Explode"
+description = "Make it go boom"
+cost = 24
+cooldown = 10.0
+duration = 0.5
+metadata/_custom_type_script = "uid://lqnbtw311pfr"
