@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c2tlc8yfsggvb"
+path="res://.godot/imported/Hack sound effect.ogg-3bcac67df07b806c6be1d309124ea82b.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/Hack sound effect.ogg"
+dest_files=["res://.godot/imported/Hack sound effect.ogg-3bcac67df07b806c6be1d309124ea82b.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

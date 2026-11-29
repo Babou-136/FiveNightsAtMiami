@@ -117,8 +117,8 @@ _spawnable_scenes = PackedStringArray("uid://bohjv2f6ybyx0")
 spawn_path = NodePath("../Players")
 
 [node name="Ennemy" parent="." unique_id=1007250275 instance=ExtResource("2_hf1hl")]
-position = Vector2(434, 225.00003)
-rotation = -1.5813067
+position = Vector2(453.99997, 201.99997)
+rotation = -3.150331
 collision_layer = 3
 collision_mask = 3
 

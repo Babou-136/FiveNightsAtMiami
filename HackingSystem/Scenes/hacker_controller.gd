@@ -4,6 +4,7 @@ extends Node
 @onready var camera = $"../Camera2D"
 @onready var hacker_stats = $HackerStats
 @onready var hacker_ui = $HackerUI
+@onready var open_sound = $OpenSound
 
 var current_target: Node2D = null
 
@@ -64,6 +65,7 @@ func select_target() -> void:
 
 	current_target = target
 	print("target trouvée", target)
+	open_sound.play()
 	hacker_ui.open_quickhack_menu(
 		target,
 		hack_component.get_available_hacks()
