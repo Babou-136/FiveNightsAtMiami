@@ -55,7 +55,7 @@ _spawnable_scenes = PackedStringArray("uid://khpbtrlu6m0e")
 spawn_path = NodePath(".")
 
 [node name="CollisionBox" parent="." unique_id=943959426 instance=ExtResource("5_h8ap5")]
-position = Vector2(278, 75)
+position = Vector2(356, 97)
 
 [node name="VisionFog" type="Node2D" parent="." unique_id=1904157517]
 script = ExtResource("6_h8ap5")
