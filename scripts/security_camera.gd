@@ -17,7 +17,7 @@ func _ready():
 	input_pickable = true
 	input_event.connect(_on_input_event)
 	sprite.texture = texture_off
-	cone.compute_polygon = false    # calculé seulement quand le chairman est connecté
+	cone.compute_polygon = false
 
 func _on_input_event(_viewport, event, _shape_idx):
 	if event is InputEventMouseButton and event.pressed \

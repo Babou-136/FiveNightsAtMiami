@@ -13,9 +13,9 @@ func _ready():
 	body_entered.connect(_on_body_entered)
 
 func _on_body_entered(body):
-	if not multiplayer.is_server():    # seul l'hôte décide
+	if not multiplayer.is_server():
 		return
-	if not body.has_method("apply_buff"):    # ignore les ennemis
+	if not body.has_method("apply_buff"):
 		return
 	var type: String = buff_type
 	if type == "random":

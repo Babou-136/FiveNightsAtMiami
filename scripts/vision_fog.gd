@@ -1,13 +1,13 @@
 class_name VisionFog
 extends Node2D
 
-@export var level_rect := Rect2(-512, -512, 2048, 2048)   # doit couvrir TOUT le niveau (coordonnées monde)
-@export_range(0.05, 1.0) var resolution := 0.25           # 0.25 = 1 pixel pour 4 du monde
-@export_range(0.0, 1.0) var explored_opacity := 0.6       # noirceur des zones déjà vues (0 = transparent, 1 = noir)
+@export var level_rect := Rect2(-512, -512, 2048, 2048)
+@export_range(0.05, 1.0) var resolution := 0.25
+@export_range(0.0, 1.0) var explored_opacity := 0.6
 @export var debug_show := false
 
-var _explored: SubViewport    # ce qui a déjà été vu (s'accumule)
-var _live: SubViewport        # ce qui est vu en ce moment (effacé à chaque fois)
+var _explored: SubViewport
+var _live: SubViewport
 var _explored_painter: Painter
 var _live_painter: Painter
 var _explored_last := {}
