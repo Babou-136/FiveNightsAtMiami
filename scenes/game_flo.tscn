@@ -82,6 +82,8 @@ spawn_path = NodePath("../Players")
 
 [node name="Ennemy" parent="." unique_id=1007250275 instance=ExtResource("2_hf1hl")]
 position = Vector2(153, 118)
+collision_layer = 3
+collision_mask = 3
 
 [node name="HackerController" parent="." unique_id=998593682 instance=ExtResource("5_br36p")]
 

@@ -12,7 +12,7 @@ func _physics_process(delta: float) -> void:
 	
 	if _is_detected(player):
 		player_detected.emit(player)
-		player = null
+		print("player détécté dans l'attaque")
 
 func _is_detected(player):
 	raycasts[0].look_at(player.global_position - 16 * transform.y)

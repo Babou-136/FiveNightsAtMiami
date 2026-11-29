@@ -28,6 +28,11 @@ shoot={
 ]
 }
 
+[layer_names]
+
+2d_render/layer_1="world"
+2d_render/layer_2="player"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

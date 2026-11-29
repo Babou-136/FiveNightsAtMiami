@@ -1,11 +1,11 @@
 extends CharacterBody2D
 
 @export var move_speed: float = 30.0
-@export var attack_range: float = 100
-@export var detection_range: float = 200
 @export var is_disabled: bool = false
 @export var shoot_cd: float = 1
 @export var on_shoot_cd: bool = false
+@onready var attack_range: Area2D = $AttackRange
+@onready var detection_range: Area2D = $VisionRange
 const BULLET = preload("res://scenes/bullet.tscn")
 
 var dead = false
@@ -35,51 +35,13 @@ func apply_disable(duration: float) -> void:
 	is_disabled = false
 	print("Ennemi réactivé")
 
-func _physics_process(delta: float):
+func _physics_process(_delta: float):
 	if dead:
-		return 
-		
+		return
+
 	if is_disabled:
 		velocity = Vector2.ZERO
 		move_and_slide()
-		return
-		
-	
-	var player = get_tree().get_first_node_in_group("player")
-	
-	
-
-	if not is_instance_valid(player):
-		return
-		
-
-	var dir_to_player = global_position.direction_to(player.global_position)
-	var dis_to_player = global_position.distance_to(player.global_position)
-	
-	if dis_to_player <= attack_range:
-		print("player in attack range")
-		if not on_shoot_cd:		
-			global_rotation = dir_to_player.angle() + PI / 2
-			if multiplayer.is_server():
-				spawn_bullet(global_position, dir_to_player.angle())
-			else:
-				request_shoot.rpc_id(1, global_position, dir_to_player.angle())
-			velocity.x = 0
-			velocity.y = 0
-			move_and_slide()
-			on_shoot_cd = true
-			await get_tree().create_timer(shoot_cd).timeout
-			on_shoot_cd = false
-			return
-	
-	if dis_to_player <= detection_range:
-		print("player in detection range")
-		global_rotation = dir_to_player.angle() + PI / 2
-		velocity = dir_to_player * move_speed
-		move_and_slide()
-		return
-	
-	return
 
 
 func kill():
@@ -87,12 +49,46 @@ func kill():
 		return
 	queue_free()
 
+func _on_attack_range_player_detected(body: Node2D) -> void:
+	if dead or is_disabled or on_shoot_cd:
+		return
+
+	var dir_to_player = global_position.direction_to(body.global_position)
+
+	global_rotation = dir_to_player.angle() + PI / 2
+	velocity = Vector2.ZERO
+	move_and_slide()
+
+	if multiplayer.is_server():
+		spawn_bullet(global_position, dir_to_player.angle())
+	else:
+		request_shoot.rpc_id(1, global_position, dir_to_player.angle())
+
+	on_shoot_cd = true
+	await get_tree().create_timer(shoot_cd).timeout
+	on_shoot_cd = false
+
+
+func _on_vision_range_player_detected(body: Node2D) -> void:
+	if dead or is_disabled:
+		return
+
+	if attack_range.overlaps_body(body):
+		return
+
+	var dir_to_player = global_position.direction_to(body.global_position)
+
+	global_rotation = dir_to_player.angle() + PI / 2
+	velocity = dir_to_player * move_speed
+	move_and_slide()
+
+
 @rpc("any_peer", "call_remote", "reliable")
 func request_shoot(pos: Vector2, angle: float):
 	if not multiplayer.is_server():
 		return
 	spawn_bullet(pos, angle)
-	
+
 func spawn_bullet(pos: Vector2, angle: float):
 	bullet_counter += 1
 	var bullet = BULLET.instantiate()
