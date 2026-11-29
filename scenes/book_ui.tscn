@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://cnoyjgmdacysx"]
+
+[ext_resource type="Script" uid="uid://7xsjd2qlmpdq" path="res://scenes/book_ui.gd" id="1_64fun"]
+
+[node name="BookUi" type="CanvasLayer" unique_id=1846557842]
+script = ExtResource("1_64fun")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1448945456]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.13333334, 0.13333334, 0.13333334, 0.7019608)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1103702206]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=133718848]
+custom_minimum_size = Vector2(500, 500)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer" unique_id=1442094733]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=2082618105]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "L'histoire de l'agro-alimentaire"
+horizontal_alignment = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=435478584]
+layout_mode = 2
+size_flags_vertical = 3
+text = "2087. Ils ont arrêté de faire pousser des trucs. CULTIVER. Tu te rends compte ??? Plus conneries de pourquoi les agriculteurs se lever le matin. Les cuves qui respirent sont la fin de l'espece humaine. 
+
+Les oiseaux sont des coléoptères
+
+Au début c'était le steak de labo, ok, normal. Puis le poulet sans poulet. Puis le \"goût poulet\". Puis juste le goût. Puis juste du caca, en sachet.
+
+On va cacher notre cons' dans des fruit puisque personne en as jamais vu c'est pas cramé.
+
+Moi je dis la vérité : la pomme n'a jamais existé. C'est une image qu'ils ont mise dans nos têtes pour qu'on achète le sachet. J'ai vérifié sur CNews c'est pascal proIA qu'il l'as dit.
+
+Le patron des cuves me regarde par les caméras je vais le niquer. Il sait que je sais. La nuit les cuves font BLOUP BLOUP. Ça veut dire qu'elles ont mangé probablement des êtres humain ou de la ram comme sam altman (dieu).
+
+Si quelqu'un lit ça : ne mange pas le sachet orange. Le sachet orange te mange.
+
+je vais probablement bientôt attaquer le macdo de Sevran.
+
+Encore 4 jours bonne chance."
+
+[node name="Button" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=331349767]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "EXIT"

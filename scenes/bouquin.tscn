@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dc13ma6fqqknl"]
+
+[ext_resource type="Script" uid="uid://drormlhkr56hg" path="res://scenes/bouquin.gd" id="1_wvcwm"]
+[ext_resource type="Texture2D" uid="uid://c4r1w5twpsy3l" path="res://assets/tablet.png" id="2_daob7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vqbmg"]
+
+[node name="Bouquin" type="Area2D" unique_id=1736778944]
+script = ExtResource("1_wvcwm")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2016334828]
+texture = ExtResource("2_daob7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2036903859]
+shape = SubResource("RectangleShape2D_vqbmg")
