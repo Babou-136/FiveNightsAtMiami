@@ -33,7 +33,6 @@ script = ExtResource("1_kmmbl")
 position = Vector2(69, -18)
 
 [node name="UILayer" type="CanvasLayer" parent="." unique_id=538833301]
-visible = false
 
 [node name="Background" type="ColorRect" parent="UILayer" unique_id=479219727]
 anchors_preset = 15
