@@ -33,6 +33,7 @@ script = ExtResource("1_kmmbl")
 position = Vector2(69, -18)
 
 [node name="UILayer" type="CanvasLayer" parent="." unique_id=538833301]
+visible = false
 
 [node name="Background" type="ColorRect" parent="UILayer" unique_id=479219727]
 anchors_preset = 15
@@ -125,7 +126,7 @@ collision_mask = 3
 [node name="HackerController" parent="." unique_id=998593682 instance=ExtResource("5_br36p")]
 
 [node name="SecurityCamera" parent="." unique_id=907567416 instance=ExtResource("5_6pc5l")]
-position = Vector2(16, 117)
+position = Vector2(426, 203)
 
 [node name="BulletSpawner" type="MultiplayerSpawner" parent="." unique_id=145546621]
 _spawnable_scenes = PackedStringArray("uid://khpbtrlu6m0e")
