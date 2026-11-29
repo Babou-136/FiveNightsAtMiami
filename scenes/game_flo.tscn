@@ -4,39 +4,75 @@
 [ext_resource type="Script" uid="uid://bb5wp5uwdjs16" path="res://scripts/camera_follow.gd" id="2_8nskr"]
 [ext_resource type="PackedScene" uid="uid://xjd47qjwjhy6" path="res://scenes/ennemy.tscn" id="2_hf1hl"]
 [ext_resource type="PackedScene" uid="uid://dlfqmcwsp4i" path="res://scenes/level_1.tscn" id="2_wcho4"]
+[ext_resource type="Script" uid="uid://c6ejwter262ba" path="res://scenes/ui.gd" id="3_n658l"]
+[ext_resource type="Texture2D" uid="uid://dh572ogd2nxyo" path="res://assets/title.png" id="4_701cx"]
 [ext_resource type="PackedScene" uid="uid://7p8vpbero7uk" path="res://scenes/SecurityCamera.tscn" id="5_6pc5l"]
+[ext_resource type="PackedScene" uid="uid://dng6eevd21ugo" path="res://HackingSystem/hacker_controller.tscn" id="5_br36p"]
 [ext_resource type="PackedScene" uid="uid://bdyu3812l0fpj" path="res://scenes/collision_box.tscn" id="5_h8ap5"]
+[ext_resource type="StyleBox" uid="uid://bafxh1jgo3eoy" path="res://Normal.tres" id="5_ivanj"]
+[ext_resource type="StyleBox" uid="uid://2mnc0jb8ftrh" path="res://Pressed.tres" id="6_3620a"]
 [ext_resource type="Script" uid="uid://blvl2rtj80qkh" path="res://scripts/vision_fog.gd" id="6_h8ap5"]
+[ext_resource type="StyleBox" uid="uid://mcjw142m5clb" path="res://Hover.tres" id="7_vyvb1"]
 
 [node name="GameFlo" type="Node2D" unique_id=1833812860]
 script = ExtResource("1_kmmbl")
 
 [node name="level1" parent="." unique_id=2083217285 instance=ExtResource("2_wcho4")]
-position = Vector2(-57, -22)
+position = Vector2(69, -18)
 
 [node name="UILayer" type="CanvasLayer" parent="." unique_id=538833301]
 
-[node name="UI" type="VBoxContainer" parent="UILayer" unique_id=1357850596]
-offset_right = 69.0
-offset_bottom = 101.0
+[node name="Background" type="ColorRect" parent="UILayer" unique_id=479219727]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.597466, 0.00024161636, 0.5907717, 1)
 
-[node name="JoinButton" type="Button" parent="UILayer/UI" unique_id=967794427]
-layout_mode = 2
-text = "Join"
+[node name="CenterContainer" type="CenterContainer" parent="UILayer" unique_id=122910628]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="HostButton" type="Button" parent="UILayer/UI" unique_id=2059810065]
+[node name="UI" type="VBoxContainer" parent="UILayer/CenterContainer" unique_id=1822258800]
 layout_mode = 2
+script = ExtResource("3_n658l")
+
+[node name="TextureRect" type="TextureRect" parent="UILayer/CenterContainer/UI" unique_id=1768584626]
+layout_mode = 2
+texture = ExtResource("4_701cx")
+
+[node name="IP" type="LineEdit" parent="UILayer/CenterContainer/UI" unique_id=1291563428]
+layout_mode = 2
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = ExtResource("5_ivanj")
+text = "127.0.0.1"
+alignment = 1
+
+[node name="HostButton" type="Button" parent="UILayer/CenterContainer/UI" unique_id=2059810065]
+layout_mode = 2
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = ExtResource("5_ivanj")
+theme_override_styles/pressed = ExtResource("6_3620a")
+theme_override_styles/hover = ExtResource("7_vyvb1")
 text = "Host"
 
-[node name="IP" type="LineEdit" parent="UILayer/UI" unique_id=1291563428]
+[node name="JoinButton" type="Button" parent="UILayer/CenterContainer/UI" unique_id=967794427]
 layout_mode = 2
-text = "127.0.0.1"
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = ExtResource("5_ivanj")
+theme_override_styles/pressed = ExtResource("6_3620a")
+theme_override_styles/hover = ExtResource("7_vyvb1")
+text = "Join"
 
 [node name="Players" type="Node2D" parent="." unique_id=683233846]
-position = Vector2(248, 463)
+position = Vector2(375, 468)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1937637651]
-position = Vector2(246, 466)
+position = Vector2(375, 468)
 zoom = Vector2(4, 4)
 script = ExtResource("2_8nskr")
 
@@ -45,22 +81,24 @@ _spawnable_scenes = PackedStringArray("uid://bohjv2f6ybyx0")
 spawn_path = NodePath("../Players")
 
 [node name="Ennemy" parent="." unique_id=1007250275 instance=ExtResource("2_hf1hl")]
-position = Vector2(140, 23)
+position = Vector2(153, 118)
+
+[node name="HackerController" parent="." unique_id=998593682 instance=ExtResource("5_br36p")]
 
 [node name="SecurityCamera" parent="." unique_id=907567416 instance=ExtResource("5_6pc5l")]
-position = Vector2(286, 197)
+position = Vector2(16, 117)
 
 [node name="BulletSpawner" type="MultiplayerSpawner" parent="." unique_id=145546621]
 _spawnable_scenes = PackedStringArray("uid://khpbtrlu6m0e")
 spawn_path = NodePath(".")
 
 [node name="CollisionBox" parent="." unique_id=943959426 instance=ExtResource("5_h8ap5")]
-position = Vector2(278, 75)
+position = Vector2(767, 122)
 
 [node name="VisionFog" type="Node2D" parent="." unique_id=1904157517]
 script = ExtResource("6_h8ap5")
 level_rect = Rect2(0, 0, 2048, 2048)
 resolution = 1.0
 
-[connection signal="pressed" from="UILayer/UI/JoinButton" to="." method="_on_join_button_pressed"]
-[connection signal="pressed" from="UILayer/UI/HostButton" to="." method="_on_host_button_pressed"]
+[connection signal="pressed" from="UILayer/CenterContainer/UI/HostButton" to="." method="_on_host_button_pressed"]
+[connection signal="pressed" from="UILayer/CenterContainer/UI/JoinButton" to="." method="_on_join_button_pressed"]
