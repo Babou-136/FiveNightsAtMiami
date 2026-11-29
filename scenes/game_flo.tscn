@@ -148,5 +148,8 @@ position = Vector2(492, 93)
 [node name="audio_entry" type="AudioStreamPlayer2D" parent="." unique_id=144701734]
 stream = ExtResource("16_vyvb1")
 
+[node name="Fruit2" parent="." unique_id=1363855196 instance=ExtResource("14_ivanj")]
+position = Vector2(451, 341)
+
 [connection signal="pressed" from="UILayer/UI/HostButton" to="." method="_on_host_button_pressed"]
 [connection signal="pressed" from="UILayer/UI/JoinButton" to="." method="_on_join_button_pressed"]
