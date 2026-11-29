@@ -27,6 +27,13 @@ class Painter extends Node2D:
 				draw_colored_polygon(PackedVector2Array([a, b, c]), Color.WHITE)
 		polys.clear()
 
+func reset():
+	_explored_last.clear()
+	_explored_painter.polys.clear()
+	_explored_painter.queue_redraw()
+	_explored.render_target_clear_mode = SubViewport.CLEAR_MODE_ONCE
+	_explored.render_target_update_mode = SubViewport.UPDATE_ONCE
+
 func _make_canvas(clear_mode: SubViewport.ClearMode) -> SubViewport:
 	var vp := SubViewport.new()
 	vp.size = Vector2i((level_rect.size * resolution).ceil())
