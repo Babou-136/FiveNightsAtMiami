@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_yrbrx")
 id = "disable"
-display_name = "disable"
+display_name = "Disable"
 description = "Stun an enemy for a limited time"
-cooldown = 8.0
+cooldown = 5.0
 metadata/_custom_type_script = "uid://lqnbtw311pfr"
