@@ -55,6 +55,7 @@ position = Vector2(51, 126)
 [node name="HackerController" parent="." unique_id=998593682 instance=ExtResource("6_d8cl8")]
 
 [node name="GasTank" parent="." unique_id=981044560 instance=ExtResource("7_0qd0m")]
+position = Vector2(142, 46)
 
 [connection signal="pressed" from="UI/JoinButton" to="." method="_on_join_button_pressed"]
 [connection signal="pressed" from="UI/HostButton" to="." method="_on_host_button_pressed"]

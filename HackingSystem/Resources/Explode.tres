@@ -9,5 +9,6 @@ display_name = "Explode"
 description = "Make it go boom"
 cost = 24
 cooldown = 10.0
+startup = 3.0
 duration = 0.5
 metadata/_custom_type_script = "uid://lqnbtw311pfr"
