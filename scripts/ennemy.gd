@@ -9,7 +9,7 @@ extends CharacterBody2D
 @onready var enemy_death = $enemy_death
 @onready var cévré = $cévré
 signal death
-const BULLET = preload("res://scenes/bullet.tscn")
+const BULLET = preload("res://scenes/entities/projectiles/bullet.tscn")
 
 var player_in_sight := false
 var dead = false

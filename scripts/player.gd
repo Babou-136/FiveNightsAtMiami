@@ -5,7 +5,7 @@ var speed_multiplier := 1.0
 const FIRE_COOLDOWN := 0.5
 var shoot_timer := 0.0
 
-const BULLET = preload("res://scenes/bullet.tscn")
+const BULLET = preload("res://scenes/entities/projectiles/bullet.tscn")
 var dead = false
 var freeze = false
 var bullet_counter = 0

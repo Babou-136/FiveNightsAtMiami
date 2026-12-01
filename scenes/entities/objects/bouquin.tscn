@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dc13ma6fqqknl"]
 
-[ext_resource type="Script" uid="uid://drormlhkr56hg" path="res://scenes/bouquin.gd" id="1_wvcwm"]
+[ext_resource type="Script" uid="uid://drormlhkr56hg" path="res://scenes/entities/objects/bouquin.gd" id="1_wvcwm"]
 [ext_resource type="Texture2D" uid="uid://c4r1w5twpsy3l" path="res://assets/tablet.png" id="2_daob7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vqbmg"]

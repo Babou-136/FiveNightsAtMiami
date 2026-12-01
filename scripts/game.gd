@@ -2,7 +2,7 @@ extends Node2D
 
 const PORT = 7777
 
-@export var player_scene: PackedScene = preload("res://scenes/player.tscn")
+@export var player_scene: PackedScene = preload("res://scenes/entities/characters/player.tscn")
 var connected_cam: Area2D = null
 @onready var players = $Players
 @onready var win_layer = $UILayer2

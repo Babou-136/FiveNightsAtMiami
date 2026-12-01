@@ -2,7 +2,7 @@ extends Node2D
 
 @export var radius: float = 50
 
-const EXPLOSION = preload("res://scenes/explosion.tscn")
+const EXPLOSION = preload("res://scenes/entities/effects/explosion.tscn")
 
 func _ready() -> void:
 	pass

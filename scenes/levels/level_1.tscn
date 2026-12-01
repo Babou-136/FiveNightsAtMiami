@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://dlfqmcwsp4i"]
+
+[ext_resource type="PackedScene" uid="uid://bd1xbrmfbq7fj" path="res://scenes/levels/level_creator.tscn" id="1_014kd"]
+[ext_resource type="PackedScene" uid="uid://dc13ma6fqqknl" path="res://scenes/entities/objects/bouquin.tscn" id="1_sk5k4"]
+[ext_resource type="PackedScene" uid="uid://cnoyjgmdacysx" path="res://scenes/entities/objects/book_ui.tscn" id="2_oc4kc"]
+[ext_resource type="PackedScene" uid="uid://yboqdd1nf2j2" path="res://scenes/entities/objects/fruit.tscn" id="3_s8va5"]
+[ext_resource type="PackedScene" uid="uid://7p8vpbero7uk" path="res://scenes/entities/objects/SecurityCamera.tscn" id="4_dga24"]
+[ext_resource type="PackedScene" uid="uid://xjd47qjwjhy6" path="res://scenes/entities/characters/enemy.tscn" id="5_qxy0u"]
+[ext_resource type="PackedScene" uid="uid://35kjumo7rm42" path="res://scenes/entities/objects/gasTank.tscn" id="6_excbq"]
+
+[node name="level1" type="Node2D" unique_id=2083217285]
+
+[node name="Bouquin" parent="." unique_id=1736778944 instance=ExtResource("1_sk5k4")]
+position = Vector2(347, 410)
+ui_scene = ExtResource("2_oc4kc")
+
+[node name="Fruit3" parent="." unique_id=1337690589 instance=ExtResource("3_s8va5")]
+position = Vector2(523, 346)
+
+[node name="Fruit" parent="." unique_id=481194088 instance=ExtResource("3_s8va5")]
+position = Vector2(329, 233)
+
+[node name="SecurityCamera3" parent="." unique_id=907567416 instance=ExtResource("4_dga24")]
+position = Vector2(379, 114)
+
+[node name="SecurityCamera2" parent="." unique_id=2122827127 instance=ExtResource("4_dga24")]
+position = Vector2(579, 154)
+
+[node name="SecurityCamera" parent="." unique_id=2121253396 instance=ExtResource("4_dga24")]
+position = Vector2(357, 221)
+
+[node name="Ennemy" parent="." unique_id=1007250275 instance=ExtResource("5_qxy0u")]
+position = Vector2(384.99997, 219.99997)
+rotation = 3.1328542
+scale = Vector2(0.99999994, 0.99999994)
+collision_layer = 3
+collision_mask = 3
+
+[node name="Ennemy2" parent="." unique_id=1406683336 instance=ExtResource("5_qxy0u")]
+position = Vector2(675, 154.00002)
+rotation = -2.4825957
+collision_layer = 3
+collision_mask = 3
+
+[node name="Ennemy3" parent="." unique_id=1340185249 instance=ExtResource("5_qxy0u")]
+position = Vector2(451, 114.00001)
+rotation = 1.1819199
+collision_layer = 3
+collision_mask = 3
+
+[node name="GasTank" parent="." unique_id=981044560 instance=ExtResource("6_excbq")]
+position = Vector2(423, 111)
+
+[node name="Fruit2" parent="." unique_id=194205284 instance=ExtResource("3_s8va5")]
+position = Vector2(382, 359)
+
+[node name="level_creator" parent="." unique_id=918524663 instance=ExtResource("1_014kd")]
+position = Vector2(557, 351)
+
+[node name="Players" type="Node2D" parent="." unique_id=334886179]
+position = Vector2(375, 468)
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=1075623210]
+spawn_path = NodePath("../Players")

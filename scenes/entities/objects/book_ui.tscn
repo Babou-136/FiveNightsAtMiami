@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cnoyjgmdacysx"]
 
-[ext_resource type="Script" uid="uid://7xsjd2qlmpdq" path="res://scenes/book_ui.gd" id="1_64fun"]
+[ext_resource type="Script" uid="uid://7xsjd2qlmpdq" path="res://scenes/entities/objects/book_ui.gd" id="1_64fun"]
 
 [node name="BookUi" type="CanvasLayer" unique_id=1846557842]
 script = ExtResource("1_64fun")

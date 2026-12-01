@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://yboqdd1nf2j2"]
 
-[ext_resource type="Script" uid="uid://bpm6r2jlraodx" path="res://scenes/fruit.gd" id="1_lfepc"]
+[ext_resource type="Script" uid="uid://bpm6r2jlraodx" path="res://scenes/entities/objects/fruit.gd" id="1_lfepc"]
 [ext_resource type="Texture2D" uid="uid://blom8rf32dojt" path="res://assets/fruit_batket.png" id="2_yvtr8"]
 [ext_resource type="AudioStream" uid="uid://bricamh52qvxx" path="res://assets/Eating sound.ogg" id="3_t2alg"]
 

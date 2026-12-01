@@ -2,11 +2,11 @@
 
 [ext_resource type="Script" uid="uid://c28sa3y43jiqe" path="res://scripts/game.gd" id="1_hedx0"]
 [ext_resource type="Script" uid="uid://bb5wp5uwdjs16" path="res://scripts/camera_follow.gd" id="2_art1j"]
-[ext_resource type="PackedScene" uid="uid://xjd47qjwjhy6" path="res://scenes/ennemy.tscn" id="3_plgni"]
+[ext_resource type="PackedScene" uid="uid://xjd47qjwjhy6" path="res://scenes/entities/characters/enemy.tscn" id="3_plgni"]
 [ext_resource type="PackedScene" uid="uid://br5r7sm4bujhi" path="res://scenes/Collision.tscn" id="4_cf50e"]
-[ext_resource type="PackedScene" uid="uid://7p8vpbero7uk" path="res://scenes/SecurityCamera.tscn" id="5_7l6jp"]
+[ext_resource type="PackedScene" uid="uid://7p8vpbero7uk" path="res://scenes/entities/objects/SecurityCamera.tscn" id="5_7l6jp"]
 [ext_resource type="PackedScene" uid="uid://dng6eevd21ugo" path="res://HackingSystem/hacker_controller.tscn" id="6_d8cl8"]
-[ext_resource type="PackedScene" uid="uid://35kjumo7rm42" path="res://scenes/gasTank.tscn" id="7_0qd0m"]
+[ext_resource type="PackedScene" uid="uid://35kjumo7rm42" path="res://scenes/entities/objects/gasTank.tscn" id="7_0qd0m"]
 
 [node name="Game" type="Node2D" unique_id=268758939]
 script = ExtResource("1_hedx0")
@@ -20,7 +20,7 @@ zoom = Vector2(4, 4)
 script = ExtResource("2_art1j")
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=650734710]
-_spawnable_scenes = PackedStringArray("uid://bohjv2f6ybyx0")
+_spawnable_scenes = PackedStringArray("res://scenes/player.tscn")
 spawn_path = NodePath("../Players")
 
 [node name="Ennemy" parent="." unique_id=474389062 instance=ExtResource("3_plgni")]
@@ -43,7 +43,6 @@ layout_mode = 2
 text = "127.0.0.1"
 
 [node name="BulletSpawner" type="MultiplayerSpawner" parent="." unique_id=1051220120]
-_spawnable_scenes = PackedStringArray("uid://khpbtrlu6m0e")
 spawn_path = NodePath(".")
 
 [node name="Collision" parent="." unique_id=368935787 instance=ExtResource("4_cf50e")]
