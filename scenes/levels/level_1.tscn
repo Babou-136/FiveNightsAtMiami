@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dlfqmcwsp4i"]
 
-[ext_resource type="PackedScene" uid="uid://bd1xbrmfbq7fj" path="res://scenes/levels/level_creator.tscn" id="1_014kd"]
+[ext_resource type="PackedScene" uid="uid://bd1xbrmfbq7fj" path="res://scenes/levels/maps/map1.tscn" id="1_014kd"]
 [ext_resource type="PackedScene" uid="uid://dc13ma6fqqknl" path="res://scenes/entities/objects/bouquin.tscn" id="1_sk5k4"]
 [ext_resource type="PackedScene" uid="uid://cnoyjgmdacysx" path="res://scenes/entities/objects/book_ui.tscn" id="2_oc4kc"]
 [ext_resource type="PackedScene" uid="uid://yboqdd1nf2j2" path="res://scenes/entities/objects/fruit.tscn" id="3_s8va5"]
@@ -55,7 +55,7 @@ position = Vector2(423, 111)
 position = Vector2(382, 359)
 
 [node name="level_creator" parent="." unique_id=918524663 instance=ExtResource("1_014kd")]
-position = Vector2(557, 351)
+position = Vector2(525, 361)
 
 [node name="Players" type="Node2D" parent="." unique_id=334886179]
 position = Vector2(375, 468)

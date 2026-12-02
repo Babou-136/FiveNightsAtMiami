@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://c4y3rv8bqa7n6"]
+
+[ext_resource type="Script" uid="uid://c6ejwter262ba" path="res://scripts/ui.gd" id="1_826fv"]
+[ext_resource type="Script" uid="uid://crpd5yyvi0ibn" path="res://scripts/win.gd" id="1_iiocm"]
+[ext_resource type="Texture2D" uid="uid://cfb6yva0n7ng6" path="res://assets/Win.png" id="2_iiocm"]
+[ext_resource type="AudioStream" uid="uid://bl0n8vuf4j4sk" path="res://assets/Victory.ogg" id="4_yxbqr"]
+
+[node name="Win" type="Control" unique_id=223517899]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_iiocm")
+
+[node name="UILayer2" type="CanvasLayer" parent="." unique_id=1817108307]
+
+[node name="Background" type="ColorRect" parent="UILayer2" unique_id=1714835660]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = -5.0
+offset_right = -4.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.597466, 0.00024161636, 0.5907717, 1)
+
+[node name="UI" type="Control" parent="UILayer2" unique_id=1371549245]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 464.0
+offset_top = 158.0
+offset_right = 688.0
+offset_bottom = 489.0
+size_flags_stretch_ratio = 0.0
+script = ExtResource("1_826fv")
+
+[node name="TextureRect" type="TextureRect" parent="UILayer2/UI" unique_id=353607864]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.557
+anchor_right = 0.5
+anchor_bottom = 1.557
+offset_left = -536.0
+offset_top = -649.367
+offset_right = -88.0
+offset_bottom = -405.367
+scale = Vector2(2.4904134, 2.3430955)
+texture = ExtResource("2_iiocm")
+
+[node name="audio_win" type="AudioStreamPlayer2D" parent="." unique_id=177686734]
+stream = ExtResource("4_yxbqr")

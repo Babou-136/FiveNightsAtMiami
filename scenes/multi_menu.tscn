@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://of54vtv6de12"]
+
+[ext_resource type="Script" uid="uid://c6ejwter262ba" path="res://scripts/ui.gd" id="1_lbweg"]
+[ext_resource type="Script" uid="uid://bclw8gaatg4yh" path="res://scripts/multi_menu.gd" id="1_x72bt"]
+[ext_resource type="Texture2D" uid="uid://dh572ogd2nxyo" path="res://assets/title.png" id="2_x72bt"]
+[ext_resource type="Texture2D" uid="uid://bftyvuk0v1ts2" path="res://assets/button.png" id="3_8yubc"]
+[ext_resource type="StyleBox" uid="uid://2mnc0jb8ftrh" path="res://Pressed.tres" id="4_wtffe"]
+[ext_resource type="StyleBox" uid="uid://mcjw142m5clb" path="res://Hover.tres" id="5_uektt"]
+[ext_resource type="Script" uid="uid://7qoecmb7texu" path="res://scripts/host_button.gd" id="7_8yubc"]
+[ext_resource type="Script" uid="uid://blepl83g556of" path="res://scripts/join_button.gd" id="8_wtffe"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_r3xux"]
+texture = ExtResource("3_8yubc")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jb675"]
+texture = ExtResource("3_8yubc")
+
+[node name="MultiMenu" type="Control" unique_id=469571544]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_x72bt")
+
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=705302220]
+
+[node name="Background" type="ColorRect" parent="UILayer" unique_id=1091611154]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = -5.0
+offset_right = -4.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.597466, 0.00024161636, 0.5907717, 1)
+
+[node name="UI" type="Control" parent="UILayer" unique_id=1444658045]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 464.0
+offset_top = 158.0
+offset_right = 688.0
+offset_bottom = 489.0
+size_flags_stretch_ratio = 0.0
+script = ExtResource("1_lbweg")
+
+[node name="TextureRect" type="TextureRect" parent="UILayer/UI" unique_id=1653027698]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.557
+anchor_right = 0.5
+anchor_bottom = 1.557
+offset_left = -252.0
+offset_top = -577.367
+offset_right = 196.0
+offset_bottom = -333.367
+texture = ExtResource("2_x72bt")
+
+[node name="IP" type="LineEdit" parent="UILayer/UI" unique_id=222394170]
+layout_mode = 0
+offset_left = -447.0
+offset_top = 401.0
+offset_right = -223.0
+offset_bottom = 472.0
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_r3xux")
+text = "127.0.0.1"
+alignment = 1
+
+[node name="HostButton" type="Button" parent="UILayer/UI" unique_id=2003191880]
+layout_mode = 0
+offset_left = -26.0
+offset_top = 186.0
+offset_right = 198.0
+offset_bottom = 249.0
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_jb675")
+theme_override_styles/pressed = ExtResource("4_wtffe")
+theme_override_styles/hover = ExtResource("5_uektt")
+text = "Host"
+script = ExtResource("7_8yubc")
+
+[node name="JoinButton" type="Button" parent="UILayer/UI" unique_id=1748102832]
+layout_mode = 0
+offset_left = -16.0
+offset_top = 282.0
+offset_right = 208.0
+offset_bottom = 345.0
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_jb675")
+theme_override_styles/pressed = ExtResource("4_wtffe")
+theme_override_styles/hover = ExtResource("5_uektt")
+text = "Join"
+script = ExtResource("8_wtffe")

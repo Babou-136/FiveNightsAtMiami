@@ -3,139 +3,16 @@
 [ext_resource type="Script" uid="uid://c28sa3y43jiqe" path="res://scripts/game.gd" id="1_kmmbl"]
 [ext_resource type="Script" uid="uid://bb5wp5uwdjs16" path="res://scripts/camera_follow.gd" id="2_8nskr"]
 [ext_resource type="PackedScene" uid="uid://dlfqmcwsp4i" path="res://scenes/levels/level_1.tscn" id="2_wcho4"]
-[ext_resource type="Script" uid="uid://c6ejwter262ba" path="res://scripts/ui.gd" id="3_n658l"]
-[ext_resource type="Texture2D" uid="uid://dh572ogd2nxyo" path="res://assets/title.png" id="4_701cx"]
-[ext_resource type="Texture2D" uid="uid://bftyvuk0v1ts2" path="res://assets/button.png" id="5_3620a"]
 [ext_resource type="PackedScene" uid="uid://dng6eevd21ugo" path="res://HackingSystem/hacker_controller.tscn" id="5_br36p"]
 [ext_resource type="PackedScene" uid="uid://bdyu3812l0fpj" path="res://scenes/collision_box.tscn" id="5_h8ap5"]
-[ext_resource type="StyleBox" uid="uid://2mnc0jb8ftrh" path="res://Pressed.tres" id="6_3620a"]
 [ext_resource type="Script" uid="uid://blvl2rtj80qkh" path="res://scripts/vision_fog.gd" id="6_h8ap5"]
-[ext_resource type="StyleBox" uid="uid://mcjw142m5clb" path="res://Hover.tres" id="7_vyvb1"]
-[ext_resource type="Texture2D" uid="uid://cfb6yva0n7ng6" path="res://assets/Win.png" id="8_7l2r0"]
 [ext_resource type="AudioStream" uid="uid://fqtcc2ilp2mr" path="res://assets/Main screen welcome.ogg" id="16_vyvb1"]
-[ext_resource type="AudioStream" uid="uid://bl0n8vuf4j4sk" path="res://assets/Victory.ogg" id="18_jtd54"]
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l7dyr"]
-texture = ExtResource("5_3620a")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xfooy"]
-texture = ExtResource("5_3620a")
 
 [node name="GameFlo" type="Node2D" unique_id=1833812860]
 script = ExtResource("1_kmmbl")
 
 [node name="level1" parent="." unique_id=2083217285 instance=ExtResource("2_wcho4")]
 position = Vector2(69, -18)
-
-[node name="UILayer" type="CanvasLayer" parent="." unique_id=538833301]
-
-[node name="Background" type="ColorRect" parent="UILayer" unique_id=479219727]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -4.0
-offset_top = -5.0
-offset_right = -4.0
-offset_bottom = -5.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.597466, 0.00024161636, 0.5907717, 1)
-
-[node name="UI" type="Control" parent="UILayer" unique_id=2020105251]
-layout_mode = 3
-anchors_preset = 0
-offset_left = 464.0
-offset_top = 158.0
-offset_right = 688.0
-offset_bottom = 489.0
-size_flags_stretch_ratio = 0.0
-script = ExtResource("3_n658l")
-
-[node name="TextureRect" type="TextureRect" parent="UILayer/UI" unique_id=1768584626]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 1.557
-anchor_right = 0.5
-anchor_bottom = 1.557
-offset_left = -252.0
-offset_top = -577.367
-offset_right = 196.0
-offset_bottom = -333.367
-texture = ExtResource("4_701cx")
-
-[node name="IP" type="LineEdit" parent="UILayer/UI" unique_id=1291563428]
-layout_mode = 0
-offset_left = -447.0
-offset_top = 401.0
-offset_right = -223.0
-offset_bottom = 472.0
-theme_override_font_sizes/font_size = 24
-theme_override_styles/normal = SubResource("StyleBoxTexture_l7dyr")
-text = "127.0.0.1"
-alignment = 1
-
-[node name="HostButton" type="Button" parent="UILayer/UI" unique_id=2059810065]
-layout_mode = 0
-offset_left = -26.0
-offset_top = 186.0
-offset_right = 198.0
-offset_bottom = 249.0
-theme_override_font_sizes/font_size = 24
-theme_override_styles/normal = SubResource("StyleBoxTexture_xfooy")
-theme_override_styles/pressed = ExtResource("6_3620a")
-theme_override_styles/hover = ExtResource("7_vyvb1")
-text = "Host"
-
-[node name="JoinButton" type="Button" parent="UILayer/UI" unique_id=385584703]
-layout_mode = 0
-offset_left = -16.0
-offset_top = 282.0
-offset_right = 208.0
-offset_bottom = 345.0
-theme_override_font_sizes/font_size = 24
-theme_override_styles/normal = SubResource("StyleBoxTexture_xfooy")
-theme_override_styles/pressed = ExtResource("6_3620a")
-theme_override_styles/hover = ExtResource("7_vyvb1")
-text = "Join"
-
-[node name="UILayer2" type="CanvasLayer" parent="." unique_id=1379108687]
-
-[node name="Background" type="ColorRect" parent="UILayer2" unique_id=2117207805]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -4.0
-offset_top = -5.0
-offset_right = -4.0
-offset_bottom = -5.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.597466, 0.00024161636, 0.5907717, 1)
-
-[node name="UI" type="Control" parent="UILayer2" unique_id=1014284927]
-layout_mode = 3
-anchors_preset = 0
-offset_left = 464.0
-offset_top = 158.0
-offset_right = 688.0
-offset_bottom = 489.0
-size_flags_stretch_ratio = 0.0
-script = ExtResource("3_n658l")
-
-[node name="TextureRect" type="TextureRect" parent="UILayer2/UI" unique_id=1816948037]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 1.557
-anchor_right = 0.5
-anchor_bottom = 1.557
-offset_left = -536.0
-offset_top = -649.367
-offset_right = -88.0
-offset_bottom = -405.367
-scale = Vector2(2.4904134, 2.3430955)
-texture = ExtResource("8_7l2r0")
 
 [node name="Players" type="Node2D" parent="." unique_id=334886179]
 position = Vector2(375, 468)
@@ -164,9 +41,3 @@ resolution = 1.0
 
 [node name="audio_entry" type="AudioStreamPlayer2D" parent="." unique_id=144701734]
 stream = ExtResource("16_vyvb1")
-
-[node name="audio_win" type="AudioStreamPlayer2D" parent="." unique_id=1759101921]
-stream = ExtResource("18_jtd54")
-
-[connection signal="pressed" from="UILayer/UI/HostButton" to="." method="_on_host_button_pressed"]
-[connection signal="pressed" from="UILayer/UI/JoinButton" to="." method="_on_join_button_pressed"]
